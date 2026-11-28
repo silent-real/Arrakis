@@ -39,11 +39,11 @@ namespace Arrakis
 {
     public class Settings
     {
-        public static ExtGradient backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.cyan, Color.magenta) };
+        public static ExtGradient backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.4118f, 0.2588f, 0.9333f), new Color(0.0745f, 0.0431f, 0.1765f)) };
         public static ExtGradient[] buttonColors = new ExtGradient[]
         {
-            new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.black) }, // Disabled
-            new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.red) } // Enabled
+            new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.16f, 0.09f, 0.35f)) }, // Disabled
+            new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.41f, 0.26f, 0.93f)) } // Enabled
         };
         public static Color[] textColors = new Color[]
         {
@@ -460,13 +460,17 @@ namespace Arrakis
 
             switch (currentTheme)
             {
-                case 0: // Default
-                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.cyan, Color.magenta) };
-                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.black) };
-                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.red) };
+                case 0: // Arrakis
+                    backgroundColor = new ExtGradient
+                    {
+                        colors = ExtGradient.GetSimpleGradient(new Color(0.4118f, 0.2588f, 0.9333f), new Color(0.0745f, 0.0431f, 0.1765f))
+                    };
+                    buttonColors[0] = new ExtGradient{ colors = ExtGradient.GetSolidGradient(new Color(0.16f, 0.09f, 0.35f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.41f, 0.26f, 0.93f)) };
                     textColors[0] = Color.white;
                     textColors[1] = Color.white;
                     GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Default</color>]</color>";
+
                     break;
                 case 1: // Blue
                     backgroundColor = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.blue) };
