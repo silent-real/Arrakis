@@ -23,13 +23,30 @@ using System.Collections.Generic;
 using HarmonyLib;
 using PlayFab.ClientModels;
 using PlayFab;
+using GorillaNetworking;
 
 namespace Arrakis.Patches.Safety
 {
-    [HarmonyPatch(typeof(PlayFabClientAPI), "UpdateUserTitleDisplayName")]
+    [HarmonyPatch(typeof(PlayFabClientAPI), nameof(PlayFabClientAPI.UpdateUserTitleDisplayName))]
     public class DisplayNamePatch
     {
         public static void Prefix(ref UpdateUserTitleDisplayNameRequest request, Action<UpdateUserTitleDisplayNameResult> resultCallback, Action<PlayFabError> errorCallback, object customData = null, Dictionary<string, string> extraHeaders = null) =>
-            request.DisplayName = UnityEngine.Random.Range(0, 9999).ToString();
+            request.DisplayName = "gorilla" + UnityEngine.Random.Range(0, 10000).ToString("D4");
+    }
+
+    [HarmonyPatch(typeof(PlayFabAuthenticator), nameof(PlayFabAuthenticator.SetDisplayName))]
+    public class PlayFabAutSethDisplayName
+    {
+        public static void Prefix(PlayFabAuthenticator __instance, string playerName)
+        {
+            playerName = "gorilla" + UnityEngine.Random.Range(0, 10000).ToString("D4");
+            __instance._displayName = "gorilla" + UnityEngine.Random.Range(0, 10000).ToString("D4");
+        }
+    }
+    [HarmonyPatch(typeof(PlayFabAuthenticator), nameof(PlayFabAuthenticator.GetPlayerDisplayName))]
+    public class PlayFabAutGethDisplayName
+    {
+        public static void Prefix(PlayFabAuthenticator __instance) =>
+            __instance._displayName = "gorilla" + UnityEngine.Random.Range(0, 10000).ToString("D4");
     }
 }
