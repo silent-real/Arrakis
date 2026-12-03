@@ -448,7 +448,7 @@ namespace Arrakis
         public static int currentTheme = 0;
         public static void ChangeMenuTheme(bool increment = true)
         {
-            const int value = 125;
+            const int value = 126;
             if (increment)
             {
                 currentTheme = (currentTheme + 1) % value;
@@ -1463,6 +1463,14 @@ namespace Arrakis
                     textColors[0] = Color.white;
                     textColors[1] = Color.black;
                     GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Sunrise</color>]</color>";
+                    break;
+                case 125: // Old Default
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(Color.cyan, Color.magenta) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.black) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(Color.red) };
+                    textColors[0] = Color.white;
+                    textColors[1] = Color.black;
+                    GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Old Default</color>]</color>";
                     break;
             }
         }
