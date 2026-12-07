@@ -821,6 +821,14 @@ namespace Arrakis.Mods
             textmesh.color = color;
             textmesh.alignment = alignment;
             textmesh.fontSize = scale;
+            textmesh.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Arial SDF");
+            textmesh.isOverlay = true;
+            Shader shader = Shader.Find("TextMeshPro/Distance Field Overlay");
+            if (shader != null)
+            {
+                textmesh.fontMaterial = new Material(shader);
+                textmesh.fontMaterial.SetTexture("_MainTex", textmesh.font.atlas);
+            }
             textmesh.transform.SetParent(parent, false);
             return textmesh;
         }
