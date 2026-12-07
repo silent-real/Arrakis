@@ -448,7 +448,7 @@ namespace Arrakis
         public static int currentTheme = 0;
         public static void ChangeMenuTheme(bool increment = true)
         {
-            const int value = 128;
+            const int value = 129;
             if (increment)
             {
                 currentTheme = (currentTheme + 1) % value;
@@ -1472,7 +1472,15 @@ namespace Arrakis
                     textColors[1] = Color.black;
                     GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Old Default</color>]</color>";
                     break;
-                case 126: // Halloween
+                case 126: // Niko OneShot
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.08f, 0.05f, 0.14f), new Color(0.35f, 0.22f, 0.08f)) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.22f, 0.14f, 0.08f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(1f, 0.82f, 0.25f)) };
+                    textColors[0] = new Color(1f, 0.95f, 0.8f);
+                    textColors[1] = new Color(0.15f, 0.08f, 0.02f);
+                    GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Niko</color>]</color>";
+                    break;
+                case 127: // Halloween
                     backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(1f, 0.45f, 0f), new Color(0.35f, 0f, 0.5f)) };
                     buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.08f, 0.08f, 0.08f)) };
                     buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(1f, 0.45f, 0f)) };
@@ -1480,7 +1488,7 @@ namespace Arrakis
                     textColors[1] = Color.black;
                     GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Halloween</color>]</color>";
                     break;
-                case 127: // Christmas
+                case 128: // Christmas
                     backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.75f, 0f, 0f), new Color(0f, 0.45f, 0.1f)) };
                     buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0f, 0.3f, 0.05f)) };
                     buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.85f, 0.1f, 0.1f)) };
