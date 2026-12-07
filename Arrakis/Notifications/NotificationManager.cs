@@ -22,6 +22,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.XR;
 
 namespace Arrakis.Notifications
 {
@@ -61,9 +62,21 @@ namespace Arrakis.Notifications
         public static readonly Color FavoriteColor = new Color(1f, 0.85f, 0.1f);
         public static readonly Color DefaultBarColor = new Color(0.6f, 0.6f, 0.6f);
 
+        private static bool InVR => XRSettings.isDeviceActive;
+
         private void Start()
         {
             instance = this;
+        }
+
+        private static FontStyle NotiStyle()
+        {
+            FontStyle style = Settings.currentStyle;
+            if (style == FontStyle.BoldAndItalic)
+                return FontStyle.Bold;
+            if (style == FontStyle.Italic)
+                return FontStyle.Normal;
+            return style;
         }
 
         private static Color ThemeText() => Settings.textColors != null && Settings.textColors.Length > 0 ? Settings.textColors[0] : Color.white;
@@ -190,8 +203,11 @@ namespace Arrakis.Notifications
                     activeNotifications.RemoveAt(i);
                 }
             }
+            bool showVR = InVR && !Settings.disableNotifications;
+            vrContainer.gameObject.SetActive(showVR);
+            if (!showVR)
+                return;
             bool flip = Settings.flipnotifications;
-            vrContainer.gameObject.SetActive(!Settings.disableNotifications);
             float halfHeight = Mathf.Tan(mainCam.fieldOfView * 0.5f * Mathf.Deg2Rad) * VrDistance;
             float halfWidth = halfHeight * mainCam.aspect;
             float x = halfWidth * VrSideFraction;
@@ -201,6 +217,7 @@ namespace Arrakis.Notifications
             vrLayout.childAlignment = flip ? TextAnchor.LowerRight : TextAnchor.LowerLeft;
             Color textColor = ThemeText();
             Color rowColor = ThemeRow();
+            FontStyle style = NotiStyle();
             for (int i = 0; i < activeNotifications.Count; i++)
             {
                 Notification n = activeNotifications[i];
@@ -208,7 +225,7 @@ namespace Arrakis.Notifications
                     CreateVRRow(n);
                 n.vrText.text = n.DisplayText;
                 n.vrText.color = textColor;
-                n.vrText.fontStyle = Settings.currentStyle;
+                n.vrText.fontStyle = style;
                 n.vrText.alignment = flip ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
                 n.vrBackground.color = rowColor;
                 n.vrAccent.color = ThemeAccent(i);
@@ -216,7 +233,7 @@ namespace Arrakis.Notifications
                 float rowHeight = n.LineCount * VrLineHeight + VrRowPadY * 2f;
                 n.vrRowElement.minHeight = rowHeight;
                 n.vrRowElement.preferredHeight = rowHeight;
-                int inner = 16, outer = 10 + (int)VrAccentWidth;
+                int inner = 12, outer = 10 + (int)VrAccentWidth;
                 n.vrRowLayout.padding = flip ? new RectOffset(inner, outer, 0, 0) : new RectOffset(outer, inner, 0, 0);
                 n.vrRowLayout.childAlignment = flip ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
                 float side = flip ? 1f : 0f;
@@ -230,7 +247,7 @@ namespace Arrakis.Notifications
 
         private void OnGUI()
         {
-            if (Settings.disableNotifications || activeNotifications.Count == 0)
+            if (InVR || Settings.disableNotifications || activeNotifications.Count == 0)
                 return;
             if (Event.current.type != EventType.Repaint)
                 return;
@@ -248,12 +265,12 @@ namespace Arrakis.Notifications
                 };
             }
             bool flip = Settings.flipnotifications;
-            pcNotificationStyle.fontStyle = Settings.currentStyle;
+            pcNotificationStyle.fontStyle = NotiStyle();
             pcNotificationStyle.normal.textColor = ThemeText();
             pcNotificationStyle.alignment = flip ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
             const float padX = 10f;
             const float padY = 3f;
-            const float italicSlack = 6f;
+            const float textSlack = 2f;
             const float accentWidth = 3f;
             const float margin = 25f;
             const float minRowHeight = 24f;
@@ -268,7 +285,7 @@ namespace Arrakis.Notifications
                 Notification n = activeNotifications[i];
                 GUIContent content = new GUIContent(n.DisplayText);
                 Vector2 size = pcNotificationStyle.CalcSize(content);
-                float textWidth = size.x + italicSlack;
+                float textWidth = size.x + textSlack;
                 float w = textWidth + padX * 2f;
                 float h = Mathf.Max(minRowHeight, size.y + padY * 2f);
                 y -= h;
