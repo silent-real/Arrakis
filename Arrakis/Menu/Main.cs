@@ -1175,7 +1175,7 @@ namespace Arrakis.Menu
         {
             if (!isKeyboardCondition)
             {
-                if (FloatMenu)
+                if (FloatMenu && !XRSettings.isDeviceActive)
                 {
                     menu.transform.position = GorillaTagger.Instance.headCollider.transform.TransformPoint(new Vector3(0f, -0.1f, 0.5f));
                     menu.transform.LookAt(GorillaTagger.Instance.headCollider.transform);
