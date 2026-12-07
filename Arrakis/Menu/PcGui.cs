@@ -20,6 +20,7 @@
 
 using Arrakis.Classes;
 using Photon.Pun;
+using System.Collections.Generic;
 using UnityEngine;
 using static Arrakis.Menu.Buttons;
 using static Arrakis.Settings;
@@ -44,6 +45,13 @@ namespace Arrakis.Menu
         public static bool OnGUIMenu = false;
         public static bool ShowOnScreenStuff = true;
         private static bool stylesCreated = false;
+
+        private struct ArrayEntry
+        {
+            public string text;
+            public float width;
+        }
+        private static readonly List<ArrayEntry> arrayEntries = new List<ArrayEntry>();
 
         private void OnGUI()
         {
@@ -192,31 +200,70 @@ namespace Arrakis.Menu
         }
         public static void DrawArrayList()
         {
+            if (Event.current.type != EventType.Repaint)
+                return;
             if (arrayStyle == null)
             {
-                arrayStyle = new GUIStyle(GUI.skin.label);
-                arrayStyle.fontSize = 18;
-                arrayStyle.alignment = TextAnchor.MiddleRight;
+                arrayStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 16,
+                    fontStyle = FontStyle.Bold,
+                    alignment = TextAnchor.MiddleRight,
+                    padding = new RectOffset(0, 0, 0, 0),
+                    richText = true
+                };
             }
-            if (textColors != null && textColors.Length > 0)
-                arrayStyle.normal.textColor = textColors[0];
-            float y = 50f;
+            const float rowHeight = 24f;
+            const float padX = 10f;
+            const float accentWidth = 3f;
+            const float margin = 10f;
+            arrayEntries.Clear();
             foreach (ButtonInfo[] category in buttons)
             {
+                if (category == null)
+                    continue;
                 foreach (ButtonInfo button in category)
                 {
                     if (button == null || !button.enabled || !button.ShowInArraylist)
                         continue;
-                    string text = button.buttonText;
-                    Vector2 size = arrayStyle.CalcSize(new GUIContent(text));
-                    Rect rect = new Rect(Screen.width - arrayWidth - 15, y, arrayWidth, 25);
-                    if (Settings.backgroundColor != null && Settings.backgroundColor.colors != null && Settings.backgroundColor.colors.Length > 0)
-                        GUI.backgroundColor = Settings.backgroundColor.colors[0].color;
-                    GUI.Box(rect, GUIContent.none);
-                    GUI.Label(rect, text, arrayStyle);
-                    y +=27;
+                    float w = arrayStyle.CalcSize(new GUIContent(button.buttonText)).x + padX * 2f;
+                    arrayEntries.Add(new ArrayEntry { text = button.buttonText, width = w });
                 }
             }
+            if (arrayEntries.Count == 0)
+                return;
+            arrayEntries.Sort((a, b) => b.width.CompareTo(a.width));
+            Color textColor = (textColors != null && textColors.Length > 0) ? textColors[0] : Color.white;
+            Color rowColor = Color.black;
+            if (buttonColors != null && buttonColors.Length > 0 && buttonColors[0]?.colors != null && buttonColors[0].colors.Length > 0)
+                rowColor = buttonColors[0].colors[0].color;
+            rowColor.a = 0.85f;
+            arrayStyle.normal.textColor = textColor;
+            Color prevColor = GUI.color;
+            float y = margin;
+            for (int i = 0; i < arrayEntries.Count; i++)
+            {
+                ArrayEntry entry = arrayEntries[i];
+                Rect row = new Rect(Screen.width - entry.width - accentWidth - margin, y, entry.width, rowHeight);
+                GUI.color = rowColor;
+                GUI.DrawTexture(row, Texture2D.whiteTexture);
+                GUI.color = GetArrayAccent(i);
+                GUI.DrawTexture(new Rect(row.xMax, y, accentWidth, rowHeight), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+                GUI.Label(new Rect(row.x, y, entry.width - padX, rowHeight), entry.text, arrayStyle);
+                y += rowHeight;
+            }
+            GUI.color = prevColor;
+        }
+        private static Color GetArrayAccent(int index)
+        {
+            if (backgroundColor == null || backgroundColor.colors == null || backgroundColor.colors.Length == 0)
+                return Color.white;
+            var keys = backgroundColor.colors;
+            if (keys.Length == 1)
+                return keys[0].color;
+            float t = Mathf.PingPong(Time.time * 0.5f + index * 0.08f, 1f);
+            return Color.Lerp(keys[0].color, keys[keys.Length - 1].color, t);
         }
     }
 }
