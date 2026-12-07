@@ -46,7 +46,7 @@ namespace Arrakis.Notifications
         private const int MaxNotifications = 8;
 
         private const float VrDistance = 1.6f;
-        private const float VrSideFraction = 0.5f; 
+        private const float VrSideFraction = 0.3f;
         private const float VrDownFraction = 0.5f;
         private const float VrScale = 0.0025f;
 
@@ -55,6 +55,11 @@ namespace Arrakis.Notifications
         private const float VrRowPadY = 4f;
         private const float VrRowSpacing = 3f;
         private const float VrAccentWidth = 4f;
+
+        public static readonly Color EnabledColor = new Color(0.2f, 0.9f, 0.3f);
+        public static readonly Color DisabledColor = new Color(0.95f, 0.2f, 0.2f);
+        public static readonly Color FavoriteColor = new Color(1f, 0.85f, 0.1f);
+        public static readonly Color DefaultBarColor = new Color(0.6f, 0.6f, 0.6f);
 
         private void Start()
         {
@@ -234,7 +239,7 @@ namespace Arrakis.Notifications
                 pcNotificationStyle = new GUIStyle(GUI.skin.label)
                 {
                     fontSize = 18,
-                    alignment = TextAnchor.MiddleRight,
+                    alignment = TextAnchor.MiddleLeft,
                     richText = true,
                     wordWrap = false,
                     clipping = TextClipping.Overflow,
@@ -242,8 +247,10 @@ namespace Arrakis.Notifications
                     margin = new RectOffset(0, 0, 0, 0)
                 };
             }
+            bool flip = Settings.flipnotifications;
             pcNotificationStyle.fontStyle = Settings.currentStyle;
             pcNotificationStyle.normal.textColor = ThemeText();
+            pcNotificationStyle.alignment = flip ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
             const float padX = 10f;
             const float padY = 3f;
             const float italicSlack = 6f;
@@ -267,7 +274,9 @@ namespace Arrakis.Notifications
                 y -= h;
                 float alpha = GetAlpha(n, time);
                 float slide = (1f - alpha) * slideDistance;
-                Rect row = new Rect(Screen.width - margin - accentWidth - w + slide, y, w, h);
+                float rowX = flip ? Screen.width - margin - accentWidth - w + slide : Screen.width - margin - w + slide;
+                Rect row = new Rect(rowX, y, w, h);
+                Rect accentRect = flip ? new Rect(row.xMax, y, accentWidth, h) : new Rect(row.x - accentWidth, y, accentWidth, h);
                 Color bg = rowColor;
                 bg.a *= alpha;
                 GUI.color = bg;
@@ -275,7 +284,7 @@ namespace Arrakis.Notifications
                 Color accent = ThemeAccent(i);
                 accent.a = alpha;
                 GUI.color = accent;
-                GUI.DrawTexture(new Rect(row.xMax, y, accentWidth, h), Texture2D.whiteTexture);
+                GUI.DrawTexture(accentRect, Texture2D.whiteTexture);
                 GUI.color = new Color(1f, 1f, 1f, alpha);
                 GUI.Label(new Rect(row.x + padX, y, textWidth, h), content, pcNotificationStyle);
                 y -= rowSpacing;
@@ -283,7 +292,15 @@ namespace Arrakis.Notifications
             GUI.color = prev;
         }
 
-        public static void SendNotification(string text, float duration = -1f)
+        public static void SendNotification(string text, float duration = -1f, bool? state = null)
+        {
+            Color? bar = null;
+            if (state.HasValue)
+                bar = state.Value ? EnabledColor : DisabledColor;
+            SendNotification(text, duration, bar);
+        }
+
+        public static void SendNotification(string text, float duration, Color? bar)
         {
             if (Settings.disableNotifications || string.IsNullOrEmpty(text))
                 return;
@@ -293,7 +310,7 @@ namespace Arrakis.Notifications
             float now = Time.time;
             foreach (Notification existing in activeNotifications)
             {
-                if (existing.Text == text)
+                if (existing.Text == text && existing.Bar == bar)
                 {
                     existing.Count++;
                     existing.EndTime = now + duration;
@@ -304,6 +321,7 @@ namespace Arrakis.Notifications
             Notification n = new Notification
             {
                 Text = text,
+                Bar = bar,
                 Count = 1,
                 StartTime = now,
                 EndTime = now + duration
@@ -330,6 +348,7 @@ namespace Arrakis.Notifications
     class Notification
     {
         public string Text;
+        public Color? Bar;
         public int Count;
         public float StartTime;
         public float EndTime;
@@ -347,14 +366,17 @@ namespace Arrakis.Notifications
         public LayoutElement vrRowElement;
 
         private const int MaxLineChars = 40;
+
         public void UpdateDisplay()
         {
-            string body = Wrap(SplitTag(Text), MaxLineChars);
+            string body = Wrap(RemoveLeadingTag(Text), MaxLineChars);
+            string hex = ColorUtility.ToHtmlStringRGB(Bar ?? NotificationManager.DefaultBarColor);
+            body = $"<color=#{hex}>|</color> {body}";
             DisplayText = Count > 1 ? $"{body} <color=grey>x{Count}</color>" : body;
             LineCount = body.Split('\n').Length;
         }
 
-        private static string SplitTag(string text)
+        private static string RemoveLeadingTag(string text)
         {
             if (!StripTags(text).TrimStart().StartsWith("["))
                 return text;
@@ -369,9 +391,7 @@ namespace Arrakis.Notifications
                     break;
                 after = end + 1;
             }
-            if (after < text.Length && text[after] == ' ')
-                return text.Substring(0, after) + "\n" + text.Substring(after + 1);
-            return text;
+            return text.Substring(after).TrimStart();
         }
 
         private static string Wrap(string text, int maxChars)

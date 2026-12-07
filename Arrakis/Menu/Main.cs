@@ -1348,11 +1348,11 @@ namespace Arrakis.Menu
             {
                 if (button.detected)
                 {
-                    NotificationManager.SendNotification($"This mod is <color=red>detected</color> and has been disabled.", NotificationDelay);
+                    NotificationManager.SendNotification("This mod is detected and has been disabled.", NotificationDelay, NotificationManager.DisabledColor);
                 }
                 if (button.patched)
                 {
-                    NotificationManager.SendNotification($"This mod is <color=yellow>detected</color> and has been disabled.", NotificationDelay);
+                    NotificationManager.SendNotification("This mod is detected and has been disabled.", NotificationDelay, NotificationManager.FavoriteColor);
                 }
             }
 
@@ -1383,13 +1383,13 @@ namespace Arrakis.Menu
                     {
                         favorites.Remove(buttonText);
                         VRRig.LocalRig.PlayHandTapLocal(35, rightHanded, 0.6f);
-                        NotificationManager.SendNotification("<color=grey>[</color><color=cyan>FAVORITES</color><color=grey>]</color> Removed from favorites.", NotificationDelay);
+                        NotificationManager.SendNotification("Removed from favorites.", NotificationDelay, NotificationManager.FavoriteColor);
                     }
                     else
                     {
                         favorites.Add(buttonText);
                         VRRig.LocalRig.PlayHandTapLocal(35, rightHanded, 0.6f);
-                        NotificationManager.SendNotification("<color=grey>[</color><color=cyan>FAVORITES</color><color=grey>]</color> Added to favorites.", NotificationDelay);
+                        NotificationManager.SendNotification("Added to favorites.", NotificationDelay, NotificationManager.FavoriteColor);
                     }
                     ReloadMenu();
                     return;
@@ -1403,13 +1403,13 @@ namespace Arrakis.Menu
                 {
                     quickactions.Add(actionButton);
                     VRRig.LocalRig.PlayHandTapLocal(50, rightHanded, 0.4f);
-                    NotificationManager.SendNotification("<color=grey>[</color><color=cyan>QUICK ACTIONS</color><color=grey>]</color> Added quick action button.", NotificationDelay);
+                    NotificationManager.SendNotification("Added quick action button.", NotificationDelay, true);
                 }
                 else
                 {
                     quickactions.Remove(actionButton);
                     VRRig.LocalRig.PlayHandTapLocal(48, rightHanded, 0.4f);
-                    NotificationManager.SendNotification("<color=grey>[</color><color=cyan>QUICK ACTIONS</color><color=grey>]</color> Removed quick action button.", NotificationDelay);
+                    NotificationManager.SendNotification("Removed quick action button.", NotificationDelay, false);
                 }
                 ReloadMenu();
                 return;
@@ -1439,20 +1439,20 @@ namespace Arrakis.Menu
                             target.enabled = !target.enabled;
                             if (target.enabled)
                             {
-                                NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ENABLE</color><color=grey>]</color> " + target.toolTip, NotificationDelay);
+                                NotificationManager.SendNotification(target.toolTip, NotificationDelay, true);
                                 if (target.enableMethod != null)
                                     try { target.enableMethod.Invoke(); } catch { }
                             }
                             else
                             {
-                                NotificationManager.SendNotification("<color=grey>[</color><color=red>DISABLE</color><color=grey>]</color> " + target.toolTip, NotificationDelay);
+                                NotificationManager.SendNotification(target.toolTip, NotificationDelay, false);
                                 if (target.disableMethod != null)
                                     try { target.disableMethod.Invoke(); } catch { }
                             }
                         }
                         else
                         {
-                            NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ENABLE</color><color=grey>]</color> " + target.toolTip, NotificationDelay);
+                            NotificationManager.SendNotification(target.toolTip, NotificationDelay);
                             if (target.method != null)
                                 try { target.method.Invoke(); } catch { }
                         }
@@ -1490,7 +1490,7 @@ namespace Arrakis.Menu
                 {
                     try
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=cyan>INCREMENT</color><color=grey>]</color> " + target.toolTip, NotificationDelay);
+                        NotificationManager.SendNotification(target.toolTip, NotificationDelay, true);
                         target.enableMethod.Invoke();
                     }
                     catch { }
@@ -1502,7 +1502,7 @@ namespace Arrakis.Menu
                 {
                     try
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=red>DECREMENT</color><color=grey>]</color> " + target.toolTip, NotificationDelay);
+                        NotificationManager.SendNotification(target.toolTip, NotificationDelay, false);
                         target.disableMethod.Invoke();
                     }
                     catch { }
