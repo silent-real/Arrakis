@@ -886,8 +886,6 @@ namespace Arrakis.Mods
             GameObject.Find("Environment Objects/LocalObjects_Prefab/Forest/Environment/WeatherDayNight/rain/").SetActive(toggle);
 
 
-        private static GameObject arraylistHub; // Did you know that ccmv2 was actually the best cheat menu -nova
-        private static Text arraylistText; // Did you know that ccmv2 was actually the best cheat menu -nova
         private static Material mat = new Material(EspShader);
         public static (GameObject, Text) CreateTextGUI(string text, string name, TextAnchor alignment, Vector3 loctrans) // Credits colossus
         {
@@ -916,33 +914,184 @@ namespace Arrakis.Mods
             HUDObj.transform.rotation = Camera.main.transform.rotation;
             return (HUDObj, MenuText);
         }
+        private sealed class ArrayRow
+        {
+            public GameObject obj;
+            public RectTransform rect;
+            public Image background;
+            public Image accent;
+            public RectTransform accentRect;
+            public Text text;
+            public RectTransform textRect;
+            public float width;
+        }
+        private static GameObject arraylistRoot;
+        private static RectTransform arraylistContainer;
+        private static Camera arraylistCam;
+        private static Font arraylistFont;
+        private static Material _arraylistMat;
+        private static Material ArraylistMat => _arraylistMat != null ? _arraylistMat : (_arraylistMat = new Material(EspShader));
+        private static readonly Dictionary<string, ArrayRow> arrayRows = new Dictionary<string, ArrayRow>();
+        private static readonly List<ArrayRow> arrayOrder = new List<ArrayRow>();
+        private static readonly HashSet<string> arrayActive = new HashSet<string>();
+        private static readonly List<string> arrayStale = new List<string>();
+        private const float ArrayDistance = 1.6f;
+        private const float ArraySideFraction = 0.35f;
+        private const float ArrayUpFraction = 0.6f;
+        private const float ArrayScale = 0.0025f;
+        private const int ArrayFontSize = 22;
+        private const float ArrayRowHeight = 28f;
+        private const float ArrayPadX = 10f;
+        private const float ArrayAccentWidth = 4f;
+        private const float ArrayRowAlpha = 0.85f;
+        private static Color ArrayTextColor() => textColors != null && textColors.Length > 0 ? textColors[0] : Color.white;
+        private static Color ArrayRowColor()
+        {
+            Color c = Color.black;
+            if (buttonColors != null && buttonColors.Length > 0 && buttonColors[0]?.colors != null && buttonColors[0].colors.Length > 0)
+                c = buttonColors[0].colors[0].color;
+            c.a = ArrayRowAlpha;
+            return c;
+        }
+        private static Color ArrayAccentColor(int index)
+        {
+            if (backgroundColor == null || backgroundColor.colors == null || backgroundColor.colors.Length == 0)
+                return Color.white;
+            var keys = backgroundColor.colors;
+            if (keys.Length == 1)
+                return keys[0].color;
+            float t = Mathf.PingPong(Time.time * 0.5f + index * 0.08f, 1f);
+            return Color.Lerp(keys[0].color, keys[keys.Length - 1].color, t);
+        }
+        private static void BuildArraylist(Camera cam)
+        {
+            DisableArraylist();
+            arraylistCam = cam;
+            arraylistFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            arraylistRoot = new GameObject("Arrakis_ArraylistHud");
+            arraylistRoot.transform.SetParent(cam.transform, false);
+            Canvas canvas = arraylistRoot.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.worldCamera = cam;
+            arraylistRoot.AddComponent<CanvasScaler>().dynamicPixelsPerUnit = 2f;
+            RectTransform rootRect = arraylistRoot.GetComponent<RectTransform>();
+            rootRect.sizeDelta = new Vector2(2f, 2f);
+            rootRect.localPosition = new Vector3(0f, 0f, ArrayDistance);
+            rootRect.localRotation = Quaternion.identity;
+            rootRect.localScale = Vector3.one;
+            GameObject container = new GameObject("Rows", typeof(RectTransform));
+            arraylistContainer = container.GetComponent<RectTransform>();
+            arraylistContainer.SetParent(rootRect, false);
+            arraylistContainer.sizeDelta = Vector2.zero;
+            arraylistContainer.localRotation = Quaternion.identity;
+            arraylistContainer.localScale = Vector3.one * ArrayScale;
+        }
+        private static ArrayRow CreateArrayRow(string name)
+        {
+            ArrayRow row = new ArrayRow();
+            row.obj = new GameObject("Row", typeof(RectTransform));
+            row.rect = row.obj.GetComponent<RectTransform>();
+            row.rect.SetParent(arraylistContainer, false);
+            row.rect.anchorMin = new Vector2(0.5f, 0.5f);
+            row.rect.anchorMax = new Vector2(0.5f, 0.5f);
+            row.background = row.obj.AddComponent<Image>();
+            row.background.material = ArraylistMat;
+            GameObject textObj = new GameObject("Text", typeof(RectTransform));
+            row.textRect = textObj.GetComponent<RectTransform>();
+            row.textRect.SetParent(row.rect, false);
+            row.textRect.anchorMin = Vector2.zero;
+            row.textRect.anchorMax = Vector2.one;
+            row.text = textObj.AddComponent<Text>();
+            row.text.font = arraylistFont;
+            row.text.fontSize = ArrayFontSize;
+            row.text.fontStyle = FontStyle.Bold;
+            row.text.material = ArraylistMat;
+            row.text.supportRichText = true;
+            row.text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            row.text.verticalOverflow = VerticalWrapMode.Overflow;
+            row.text.text = name;
+            GameObject accentObj = new GameObject("Accent", typeof(RectTransform));
+            row.accentRect = accentObj.GetComponent<RectTransform>();
+            row.accentRect.SetParent(row.rect, false);
+            row.accent = accentObj.AddComponent<Image>();
+            row.accent.material = ArraylistMat;
+            row.width = row.text.preferredWidth + ArrayPadX * 2f + ArrayAccentWidth;
+            return row;
+        }
         public static void Arraylist()
         {
-            if (arraylistHub == null)
-            {
-                (arraylistHub, arraylistText) = CreateTextGUI("", "ArraylistHud", TextAnchor.UpperLeft, new Vector3(0f, 0.2f, 3.6f));
-            }
-            if (arraylistText != null)
-                arraylistText.alignment = fliparraylist ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
-            StringBuilder sb = new StringBuilder();
-
+            Camera cam = Camera.main;
+            if (cam == null)
+                return;
+            if (arraylistRoot == null || arraylistCam != cam)
+                BuildArraylist(cam);
+            arrayActive.Clear();
             foreach (ButtonInfo[] category in Buttons.buttons)
             {
+                if (category == null)
+                    continue;
                 foreach (ButtonInfo button in category)
                 {
-                    if (button != null && button.enabled && button.ShowInArraylist)
-                        sb.AppendLine(button.buttonText);
+                    if (button == null || !button.enabled || !button.ShowInArraylist)
+                        continue;
+                    if (!arrayActive.Add(button.buttonText))
+                        continue;
+                    if (!arrayRows.ContainsKey(button.buttonText))
+                        arrayRows[button.buttonText] = CreateArrayRow(button.buttonText);
                 }
             }
-            arraylistText.text = sb.ToString().TrimEnd();
+            arrayStale.Clear();
+            foreach (var pair in arrayRows)
+                if (!arrayActive.Contains(pair.Key))
+                    arrayStale.Add(pair.Key);
+            foreach (string key in arrayStale)
+            {
+                if (arrayRows[key].obj != null)
+                    Object.Destroy(arrayRows[key].obj);
+                arrayRows.Remove(key);
+            }
+            arrayOrder.Clear();
+            arrayOrder.AddRange(arrayRows.Values);
+            arrayOrder.Sort((a, b) => b.width.CompareTo(a.width));
+            bool flip = fliparraylist;
+            float halfHeight = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * ArrayDistance;
+            float halfWidth = halfHeight * cam.aspect;
+            float x = halfWidth * ArraySideFraction;
+            float y = halfHeight * ArrayUpFraction;
+            arraylistContainer.localPosition = new Vector3(flip ? -x : x, y, 0f);
+            Color textColor = ArrayTextColor();
+            Color rowColor = ArrayRowColor();
+            float side = flip ? 0f : 1f;
+            for (int i = 0; i < arrayOrder.Count; i++)
+            {
+                ArrayRow row = arrayOrder[i];
+                row.rect.pivot = new Vector2(side, 1f);
+                row.rect.anchoredPosition = new Vector2(0f, -i * ArrayRowHeight);
+                row.rect.sizeDelta = new Vector2(row.width, ArrayRowHeight);
+                row.background.color = rowColor;
+                row.accent.color = ArrayAccentColor(i);
+                row.accentRect.anchorMin = new Vector2(side, 0f);
+                row.accentRect.anchorMax = new Vector2(side, 1f);
+                row.accentRect.pivot = new Vector2(side, 0.5f);
+                row.accentRect.anchoredPosition = Vector2.zero;
+                row.accentRect.sizeDelta = new Vector2(ArrayAccentWidth, 0f);
+                row.text.color = textColor;
+                row.text.alignment = flip ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight;
+                row.textRect.offsetMin = new Vector2(flip ? ArrayAccentWidth + ArrayPadX : ArrayPadX, 0f);
+                row.textRect.offsetMax = new Vector2(flip ? -ArrayPadX : -(ArrayAccentWidth + ArrayPadX), 0f);
+            }
         }
         public static void DisableArraylist()
         {
-            GameObject.Destroy(arraylistHub);
-            arraylistHub = null;
-            GameObject.Destroy(arraylistText);
-            arraylistText = null;
+            if (arraylistRoot != null)
+                Object.Destroy(arraylistRoot);
+            arraylistRoot = null;
+            arraylistContainer = null;
+            arraylistCam = null;
+            arrayRows.Clear();
+            arrayOrder.Clear();
         }
+
         public static GameObject ACam;
         public static void SpectateGun()
         {
