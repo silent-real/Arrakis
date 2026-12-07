@@ -448,7 +448,7 @@ namespace Arrakis
         public static int currentTheme = 0;
         public static void ChangeMenuTheme(bool increment = true)
         {
-            const int value = 126;
+            const int value = 128;
             if (increment)
             {
                 currentTheme = (currentTheme + 1) % value;
@@ -1471,6 +1471,22 @@ namespace Arrakis
                     textColors[0] = Color.white;
                     textColors[1] = Color.black;
                     GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Old Default</color>]</color>";
+                    break;
+                case 126: // Halloween
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(1f, 0.45f, 0f), new Color(0.35f, 0f, 0.5f)) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.08f, 0.08f, 0.08f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(1f, 0.45f, 0f)) };
+                    textColors[0] = new Color(1f, 0.55f, 0f); // orange
+                    textColors[1] = Color.black;
+                    GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Halloween</color>]</color>";
+                    break;
+                case 127: // Christmas
+                    backgroundColor = new ExtGradient { colors = ExtGradient.GetSimpleGradient(new Color(0.75f, 0f, 0f), new Color(0f, 0.45f, 0.1f)) };
+                    buttonColors[0] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0f, 0.3f, 0.05f)) };
+                    buttonColors[1] = new ExtGradient { colors = ExtGradient.GetSolidGradient(new Color(0.85f, 0.1f, 0.1f)) };
+                    textColors[0] = Color.white;
+                    textColors[1] = new Color(1f, 0.84f, 0f); // gold
+                    GetIndex("Change Menu Theme").overlapText = "Change Menu Theme <color=grey>[<color=cyan>Christmas</color>]</color>";
                     break;
             }
         }
