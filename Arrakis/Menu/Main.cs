@@ -113,7 +113,7 @@ namespace Arrakis.Menu
 
             if (ServerData.lockdown)
             {
-                NotificationManager.SendNotification("<color=red>[LOCKDOWN]</color> Arrakis has been locked down to prevent any bans etc.");
+                NotificationManager.SendNotification("Arrakis has been locked down to prevent any bans etc.", NotificationDelay, NotificationManager.DisabledColor);
                 if (menu != null)
                     GameObject.Destroy(menu);
             }
@@ -587,14 +587,14 @@ namespace Arrakis.Menu
         public static void SetUpAdminPanel(string adminname)
         {
             List<ButtonInfo> buttons = Buttons.buttons[GetCategory("Main")].ToList();
-            buttons.Add(new ButtonInfo { buttonText = "Admin", method =() => CurrentCategoryName = "Admin", isTogglable = false, toolTip = "Opens the admin mods." });
+            buttons.Add(new ButtonInfo { buttonText = "Admin", method = () => CurrentCategoryName = "Admin", isTogglable = false, toolTip = "Opens the admin mods." });
             Buttons.buttons[GetCategory("Main")] = buttons.ToArray();
             string[] SpecialCases =
                 new string[] { "Rawr X3", "The Lesbian", "Toys :3", "UwU", "Sekkusu", "Silly", "Bunny.LOL", "Sleep.ez", "Golden Menu", "Golden Menu Reborn", "﷽", };
-
-            NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>{(adminname == "NOVA" ? "OWNER"
+            string rank = adminname == "NOVA" ? "Owner"
                 : (adminname == "SLEEPY" ? SpecialCases[UnityEngine.Random.Range(0, SpecialCases.Length)]
-                : "ADMIN"))}</color><color=grey>]</color> Welcome {adminname} Admin mods have been enabled.", 2f);
+                : "Admin");
+            NotificationManager.SendNotification($"Welcome {adminname} ({rank}), admin mods have been enabled.", 2f, NotificationManager.FavoriteColor);
         }
 
         public static void CreateMenu()
@@ -2662,7 +2662,7 @@ namespace Arrakis.Menu
                             }
                         }
                         LoadRooms();
-                        NotificationManager.SendNotification("<color=grey>[</color><color=red>INFO</color><color=grey>]</color> Deleted all saved rooms.");
+                        NotificationManager.SendNotification("Deleted all saved rooms.", NotificationDelay, NotificationManager.DisabledColor);
                     });
                 }, isTogglable = false, toolTip = "Deletes all saved room files." } };
             foreach (var roomFile in new DirectoryInfo($"{PluginInfo.BaseDirectory}\\Rooms").GetFiles())
@@ -2831,7 +2831,7 @@ namespace Arrakis.Menu
         {
             currentRoomName = PhotonNetwork.CurrentRoom.Name;
             if (!disableroomnotifications)
-                NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> Joined room {currentRoomName}");
+                NotificationManager.SendNotification($"Joined room {currentRoomName}", NotificationDelay, true);
             reconnectingRoomName = PhotonNetwork.CurrentRoom.Name;
             OnMasterClientSwitch(NetworkSystem.Instance.MasterClient);
         }
@@ -2841,7 +2841,7 @@ namespace Arrakis.Menu
             if (clearNotificationsOnDisconnect)
                 NotificationManager.ClearAllNotifications();
             if (!disableroomnotifications)
-                NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> Left room {currentRoomName}");
+                NotificationManager.SendNotification($"Left room {currentRoomName}", NotificationDelay, false);
             currentRoomName = "";
             Visual.CleanPool();
         }
@@ -2851,7 +2851,7 @@ namespace Arrakis.Menu
             GetIndex("MasterLabel").overlapText = NetworkSystem.Instance.LocalPlayer.IsMasterClient ? "You are master client" : "You are not master client";
             if (NetworkSystem.Instance.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are now master client", 3f);
+                NotificationManager.SendNotification("You are now master client", 3f, NotificationManager.FavoriteColor);
             }
         }
 
@@ -2859,7 +2859,7 @@ namespace Arrakis.Menu
         {
             if (plr != NetworkSystem.Instance.LocalPlayer)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=cyan>JOIN</color><color=grey>] </color><color=white>Name: " + plr.NickName + "</color>");
+                NotificationManager.SendNotification($"{plr.NickName} joined", NotificationDelay, true);
             }
         }
 
@@ -2867,7 +2867,7 @@ namespace Arrakis.Menu
         {
             if (plr != NetworkSystem.Instance.LocalPlayer)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=cyan>LEAVE</color><color=grey>]</color> <color=white>Name: " + plr.NickName + "</color>");
+                NotificationManager.SendNotification($"{plr.NickName} left", NotificationDelay, false);
                 if (plr.VRRig2() != null)
                 {
                     Visual.CleanPool(plr.VRRig2());
