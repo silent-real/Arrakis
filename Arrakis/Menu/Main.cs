@@ -76,6 +76,25 @@ namespace Arrakis.Menu
             }
             catch { }
 
+            try
+            {
+                string allButtonsPath = $"{PluginInfo.BaseDirectory}/AllButtons.txt";
+                string[] newButtonNames = Buttons.buttons.SelectMany(list => list).Select(button => button.buttonText).ToArray();
+                if (File.Exists(allButtonsPath))
+                {
+                    string[] oldButtonNames = File.ReadAllText(allButtonsPath).Split("\n");
+                    foreach (string name in newButtonNames)
+                    {
+                        if (oldButtonNames.Contains(name)) continue;
+                        ButtonInfo button = GetIndex(name);
+                        string buttonText = button.overlapText ?? button.buttonText;
+                        button.overlapText ??= buttonText + " <color=grey>[</color><color=cyan>New</color><color=grey>]</color>";
+                    }
+                }
+                File.WriteAllText(allButtonsPath, string.Join("\n", newButtonNames));
+            }
+            catch { }
+
             NetworkSystem.Instance.OnJoinedRoomEvent += OnRoomJoined;
             NetworkSystem.Instance.OnReturnedToSinglePlayer += OnLeftRoom;
             NetworkSystem.Instance.OnMasterClientSwitchedEvent += OnMasterClientSwitch;
