@@ -2859,7 +2859,7 @@ namespace Arrakis.Menu
         {
             if (clearNotificationsOnDisconnect)
                 NotificationManager.ClearAllNotifications();
-            if (!disableroomnotifications)
+            else if (!disableroomnotifications)
                 NotificationManager.SendNotification($"Left room {currentRoomName}", NotificationDelay, false);
             currentRoomName = "";
             Visual.CleanPool();
@@ -2886,7 +2886,8 @@ namespace Arrakis.Menu
         {
             if (plr != NetworkSystem.Instance.LocalPlayer)
             {
-                NotificationManager.SendNotification($"{plr.NickName} left", NotificationDelay, false);
+                if (!string.IsNullOrEmpty(currentRoomName) && PhotonNetwork.InRoom)
+                    NotificationManager.SendNotification($"{plr.NickName} left", NotificationDelay, false);
                 if (plr.VRRig2() != null)
                 {
                     Visual.CleanPool(plr.VRRig2());
