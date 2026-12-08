@@ -936,8 +936,8 @@ namespace Arrakis.Mods
         private static readonly HashSet<string> arrayActive = new HashSet<string>();
         private static readonly List<string> arrayStale = new List<string>();
         private const float ArrayDistance = 1.6f;
-        private const float ArraySideFraction = 0.35f;
-        private const float ArrayUpFraction = 0.6f;
+        private const float ArraySideFraction = 0.28f;
+        private const float ArrayUpFraction = 0.5f;
         private const float ArrayScale = 0.0025f;
         private const int ArrayFontSize = 22;
         private const float ArrayRowHeight = 28f;

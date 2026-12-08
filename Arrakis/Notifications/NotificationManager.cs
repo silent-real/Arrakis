@@ -48,7 +48,7 @@ namespace Arrakis.Notifications
 
         private const float VrDistance = 1.6f;
         private const float VrSideFraction = 0.3f;
-        private const float VrDownFraction = 0.5f;
+        private const float VrDownFraction = 0.4f;
         private const float VrScale = 0.0025f;
 
         private const int VrFontSize = 25;
