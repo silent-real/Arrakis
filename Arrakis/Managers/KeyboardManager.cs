@@ -57,7 +57,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         public static float KeyboardTilt = 50f;
         public static float MenuTilt = 1f;
         public static float TurnThreshold = 40f;
-        public static float ReturnDistance = 1.0f;
         public static float FollowSpeed = 8f;
 
         public static Vector3 RightSphereOffset = new Vector3(0f, -0.1f, 0f);
@@ -75,6 +74,7 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
 
         private static string query = "";
         private static int maxLength = 32;
+        public static float ReturnDistance = 1.5f;
 
         private static string inputPrompt = "";
         private static Action<string> inputSubmit;
@@ -105,7 +105,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static readonly List<(ButtonInfo info, string key)> searchIndex = new List<(ButtonInfo info, string key)>();
         private static readonly List<ButtonInfo> searchResults = new List<ButtonInfo>();
         private static string lastQuery;
-
         private static Transform Head => GorillaTagger.Instance.headCollider.transform;
 
         private static Quaternion YawRotation => Quaternion.Euler(0f, anchorYaw, 0f);
@@ -125,7 +124,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             if (mode != Mode.None)
                 Close();
-
             mode = Mode.Input;
             inputPrompt = prompt ?? "";
             inputSubmit = onSubmit;
@@ -133,13 +131,10 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             maxLength = Mathf.Max(1, maxChars);
             query = Sanitize(startText ?? "");
             if (query.Length > maxLength) query = query.Substring(0, maxLength);
-
             shift = false;
             capsLock = false;
             anchorInit = false;
-
             Load();
-
             if (Menu.Main.menu != null)
                 Menu.Main.ReloadMenu();
             EnsureMenu();
@@ -150,7 +145,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             Mode was = mode;
             Action cancel = inputCancel;
-
             mode = Mode.None;
             KeepMenuOpen = false;
             query = "";
@@ -158,7 +152,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             inputCancel = null;
             pendingActions.Clear();
             DestroyKeyboard();
-
             if (was == Mode.Search)
             {
                 Menu.Main.pageNumber = 0;
@@ -181,7 +174,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             if (mode != Mode.None)
                 Close();
-
             mode = Mode.Search;
             query = "";
             maxLength = 32;
@@ -192,7 +184,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             Menu.Main.keyboardInput = "";
             BuildSearchIndex();
             Load();
-
             EnsureMenu();
             KeepMenuOpen = true;
         }
@@ -212,11 +203,9 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             DestroyKeyboard();
             UpdateAnchor(true);
-
             Root = new GameObject("JupiterXKeyboard");
             Root.transform.SetPositionAndRotation(KeyboardPosition(), KeyboardRotation());
             Root.transform.localScale = Visible;
-
             CreateBackground();
             CreateHandSpheres();
             BuildLayout();
@@ -227,16 +216,13 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void EnsureMenu()
         {
             if (!MenuPinned) return;
-
             if (Menu.Main.menu == null)
             {
                 Menu.Main.CreateMenu();
                 KeepMenuOpen = true;
             }
-
             if (Menu.Main.reference == null)
                 Menu.Main.CreateReference();
-
             PositionMenu(Menu.Main.menu);
         }
 
@@ -244,7 +230,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             Transform head = Head;
             float headYaw = head.eulerAngles.y;
-
             if (snap || !anchorInit)
             {
                 anchorYaw = targetYaw = headYaw;
@@ -252,15 +237,17 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 anchorInit = true;
                 return;
             }
-
-            bool tooFar = Vector3.Distance(head.position, targetPos) > ReturnDistance;
-            bool turnedAway = Mathf.Abs(Mathf.DeltaAngle(targetYaw, headYaw)) > TurnThreshold;
-            if (tooFar || turnedAway)
+            if (Vector3.Distance(head.position, anchorPos) > ReturnDistance)
+            {
+                anchorYaw = targetYaw = headYaw;
+                anchorPos = targetPos = head.position;
+                return;
+            }
+            if (Mathf.Abs(Mathf.DeltaAngle(targetYaw, headYaw)) > TurnThreshold)
             {
                 targetPos = head.position;
                 targetYaw = headYaw;
             }
-
             float t = 1f - Mathf.Exp(-FollowSpeed * Time.deltaTime);
             anchorYaw = Mathf.LerpAngle(anchorYaw, targetYaw, t);
             anchorPos = Vector3.Lerp(anchorPos, targetPos, t);
@@ -273,11 +260,9 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             if (menu == null) return;
             if (!anchorInit) UpdateAnchor(true);
-
             Quaternion frame = YawRotation * Quaternion.Euler(MenuTilt, 0f, 0f);
             Vector3 up = frame * Vector3.up;
             Vector3 right = frame * Vector3.right;
-
             menu.transform.position = anchorPos + YawRotation * MenuOffset;
             menu.transform.rotation = Quaternion.LookRotation(up, -right);
         }
@@ -290,13 +275,11 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             searchIndex.Clear();
             searchResults.Clear();
             lastQuery = null;
-
             int categoryIndex = 0;
             foreach (ButtonInfo[] list in Menu.Buttons.buttons)
             {
                 bool admin = Menu.Buttons.categoryNames[categoryIndex++].Contains("Admin");
                 if (admin) continue;
-
                 foreach (ButtonInfo b in list)
                 {
                     if (b == null || b.label || ExcludedFromSearch.Contains(b.buttonText)) continue;
@@ -304,34 +287,28 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 }
             }
         }
-
         public static List<ButtonInfo> GetResults(string input)
         {
             if (searchIndex.Count == 0)
                 BuildSearchIndex();
-
             string q = Normalize(input);
             if (q == lastQuery)
                 return searchResults;
-
             lastQuery = q;
             searchResults.Clear();
             foreach (var (info, key) in searchIndex)
                 if (q.Length == 0 || key.Contains(q))
                     searchResults.Add(info);
-
             return searchResults;
         }
 
         public static string InputDisplay()
         {
             string caret = caretOn ? "<color=#00FFFF>|</color>" : "<color=#00000000>|</color>";
-
             if (mode == Mode.Input)
                 return query.Length == 0
                     ? caret + $"<color=#888888>{inputPrompt}</color>"
                     : $"<color=#888888>{inputPrompt}:</color> {query}{caret}";
-
             return query.Length == 0
                 ? caret + "<color=#888888>Search</color>"
                 : query + caret;
@@ -345,9 +322,7 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             string c = Upper
                 ? (ShiftMap.TryGetValue(key, out string symbol) ? symbol : key.ToUpperInvariant())
                 : key.ToLowerInvariant();
-
             Append(c);
-
             if (shift)
             {
                 shift = false;
@@ -358,12 +333,10 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void Append(string s)
         {
             if (string.IsNullOrEmpty(s)) return;
-
             s = Sanitize(s);
             int room = maxLength - query.Length;
             if (room <= 0) return;
             if (s.Length > room) s = s.Substring(0, room);
-
             query += s;
             OnQueryChanged();
         }
@@ -397,10 +370,11 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void Copy()
         {
             GUIUtility.systemCopyBuffer = query;
-            NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> Copied text.", 2f);
+            NotificationManager.SendNotification("Copied text.", 2f, NotificationManager.DefaultBarColor);
         }
 
-        private static void Paste() => Append(GUIUtility.systemCopyBuffer);
+        private static void Paste() =>
+            Append(GUIUtility.systemCopyBuffer);
 
         private static void Enter()
         {
@@ -408,10 +382,8 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             {
                 Action<string> submit = inputSubmit;
                 string text = query;
-
                 inputCancel = null;
                 Close();
-
                 try { submit?.Invoke(text); }
                 catch (Exception exc)
                 {
@@ -419,22 +391,18 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 }
                 return;
             }
-
             if (Normalize(query).Length == 0) return;
-
             List<ButtonInfo> results = GetResults(query);
             if (results.Count == 0)
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=red>SEARCH</color><color=grey>]</color> No results for \"{query}\".", 3f);
+                NotificationManager.SendNotification($"No results for \"{query}\".", 3f, NotificationManager.DisabledColor);
                 return;
             }
-
             ButtonInfo top = results[0];
             if (top.isIncremental)
                 Menu.Main.ToggleIncremental(top.buttonText, true);
             else
                 Menu.Main.Toggle(top.buttonText);
-
             EnsureMenu();
         }
 
@@ -442,7 +410,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         {
             caretOn = true;
             caretTimer = 0f;
-
             if (mode == Mode.Search)
             {
                 Menu.Main.keyboardInput = query;
@@ -450,7 +417,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 Menu.Main.ReloadMenu();
                 EnsureMenu();
             }
-
             RefreshDisplay();
         }
 
@@ -470,7 +436,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                         ? (ShiftMap.TryGetValue(k.Text, out string symbol) ? symbol : k.Text.ToUpperInvariant())
                         : k.Text.ToLowerInvariant();
                 }
-
                 if (k.Renderer != null && k.IsActive != null)
                     k.Renderer.material.color = KeyColor(k);
             }
@@ -486,7 +451,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             AddRow("Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P");
             AddRow("A", "S", "D", "F", "G", "H", "J", "K", "L");
             AddRow("Z", "X", "C", "V", "B", "N", "M");
-
             AddSpecial("SHIFT", ToggleShift, () => shift);
             AddSpecial("BACK", Backspace);
             AddSpecial("CAPS", ToggleCaps, () => capsLock);
@@ -520,7 +484,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             const float spacingY = 0.11f;
             const float startY = 0.18f;
             int[] rowCounts = { 10, 10, 9, 7 };
-
             int index = 0;
             for (int row = 0; row < rowCounts.Length; row++)
             {
@@ -529,11 +492,9 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 for (int col = 0; col < count; col++)
                     CreateKey(keys[index++], new Vector3(startX + col * spacingX, startY - row * spacingY, KeyDepth));
             }
-
             float zRowY = startY - 3 * spacingY;
             CreateKey(GetKey("SHIFT"), new Vector3(-0.42f, zRowY, KeyDepth), 0.13f);
             CreateKey(GetKey("BACK"), new Vector3(0.42f, zRowY, KeyDepth), 0.13f);
-
             SpawnStrip(startY - 4 * spacingY,
                 ("CAPS", 0.12f),
                 ("COPY", 0.11f),
@@ -545,11 +506,9 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void SpawnStrip(float y, params (string name, float width)[] items)
         {
             const float gap = 0.012f;
-
             float total = -gap;
             foreach (var item in items)
                 total += item.width + gap;
-
             float x = -total / 2f;
             foreach (var (name, width) in items)
             {
@@ -572,7 +531,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             obj.transform.SetParent(Root.transform, false);
             obj.transform.localPosition = localPos;
             obj.transform.localRotation = Quaternion.identity;
-
             TextMeshPro tmp = obj.AddComponent<TextMeshPro>();
             tmp.rectTransform.sizeDelta = size;
             tmp.enableAutoSizing = true;
@@ -588,25 +546,20 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void CreateKey(KeyboardManagerButtonInfo info, Vector3 pos, float width = 0.08f)
         {
             if (info == null) return;
-
             GameObject obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
             obj.name = "Key_" + info.Text;
             obj.transform.SetParent(Root.transform, false);
             obj.transform.localPosition = pos;
             obj.transform.localRotation = Quaternion.identity;
             obj.transform.localScale = new Vector3(width, 0.08f, 0.04f);
-
             Renderer r = obj.GetComponent<Renderer>();
             r.material = new Material(Shader.Find("GorillaTag/UberShader"));
             obj.GetComponent<BoxCollider>().isTrigger = true;
-
             info.Object = obj;
             info.Renderer = r;
             r.material.color = KeyColor(info);
-
             info.Label = CreateLabel("KeyText", pos + new Vector3(0f, 0f, -0.025f), new Vector2(width * 0.9f, 0.07f), 2f, TextAlignmentOptions.Center);
             info.Label.text = info.Text;
-
             obj.AddComponent<SphereKeyTrigger>().Info = info;
         }
 
@@ -616,10 +569,8 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             bg.name = "KeyboardBackground";
             bg.transform.SetParent(Root.transform, false);
             bg.transform.localRotation = Quaternion.identity;
-
             bg.transform.localPosition = new Vector3(0f, -0.04f, 0f);
             bg.transform.localScale = new Vector3(1.0f, 0.6f, 0.03f);
-
             Renderer r = bg.GetComponent<Renderer>();
             r.material = new Material(Shader.Find("GorillaTag/UberShader"));
             r.material.color = Settings.backgroundColor.GetCurrentColor();
@@ -638,13 +589,10 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             s.transform.SetParent(parent, false);
             s.transform.localPosition = localOffset;
             s.transform.localScale = Vector3.one * 0.02f;
-
             Renderer r = s.GetComponent<Renderer>();
             r.material = new Material(Shader.Find("GorillaTag/UberShader"));
             r.material.color = Color.gray;
-
             s.GetComponent<SphereCollider>().isTrigger = true;
-
             Rigidbody rb = s.AddComponent<Rigidbody>();
             rb.isKinematic = true;
             rb.useGravity = false;
@@ -654,7 +602,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         public static void UpdateKeyboard()
         {
             if (Root == null) return;
-
             if (pendingActions.Count > 0)
             {
                 Action[] toRun = pendingActions.ToArray();
@@ -669,9 +616,9 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
                 }
                 if (Root == null) return;
             }
+            UpdateAnchor();
             Root.transform.SetPositionAndRotation(KeyboardPosition(), KeyboardRotation());
             EnsureMenu();
-
             caretTimer += Time.deltaTime;
             if (caretTimer >= 0.5f)
             {
@@ -699,7 +646,6 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private void Press()
         {
             if (Info == null || Info.Renderer == null) return;
-
             Info.Renderer.material.color = Settings.buttonColors[1].GetCurrentColor();
             KeyboardManager.QueueAction(Info.Action);
             CRunner.instance.StartCoroutine(Reset(Info));
