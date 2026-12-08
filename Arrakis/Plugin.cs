@@ -82,6 +82,7 @@ namespace Arrakis
             Settings.LoadSettings();
 
             holder = new GameObject($"Arrakis_V{PluginInfo.Version}");
+            GameObject.DontDestroyOnLoad(holder);
 
             holder.AddComponent<NotificationManager>();
             holder.AddComponent<BoardManager>();
