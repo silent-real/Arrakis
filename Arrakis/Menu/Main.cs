@@ -1434,6 +1434,16 @@ namespace Arrakis.Menu
                     ButtonInfo target = GetIndex(buttonText);
                     if (target != null)
                     {
+                        string newIndicator = " <color=grey>[</color><color=cyan>New</color><color=grey>]</color>";
+                        if (target.overlapText != null && target.overlapText.Contains(newIndicator))
+                        {
+                            target.overlapText = target.overlapText.Replace(newIndicator, "");
+                            if (target.overlapText == target.buttonText)
+                                target.overlapText = target.buttonText;
+                        }
+                        if (target.label)
+                            return;
+
                         if (target.isTogglable)
                         {
                             target.enabled = !target.enabled;
@@ -1481,6 +1491,15 @@ namespace Arrakis.Menu
             ButtonInfo target = GetIndex(realButtonName);
             if (target == null)
                 return;
+
+            string newIndicator = " <color=grey>[</color><color=cyan>New</color><color=grey>]</color>";
+            if (target.overlapText != null && target.overlapText.Contains(newIndicator))
+            {
+                target.overlapText = target.overlapText.Replace(newIndicator, "");
+                if (target.overlapText == target.buttonText)
+                    target.overlapText = target.buttonText;
+            }
+
             if (target.label)
                 return;
 
