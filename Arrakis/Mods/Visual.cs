@@ -887,8 +887,9 @@ namespace Arrakis.Mods
             GameObject.Find("Environment Objects/LocalObjects_Prefab/Forest/Environment/WeatherDayNight/rain/").SetActive(toggle);
 
 
+        // **credits it Colossus**
         private static Material mat = new Material(EspShader);
-        public static (GameObject, Text) CreateTextGUI(string text, string name, TextAnchor alignment, Vector3 loctrans) // Credits colossus
+        public static (GameObject, TextMeshProUGUI) CreateTextGUI(string text, string name, TextAlignmentOptions alignment, Vector3 loctrans)
         {
             GameObject HUDObj = new GameObject(name);
             Canvas canvas = HUDObj.AddComponent<Canvas>();
@@ -901,10 +902,10 @@ namespace Arrakis.Mods
             HUDObj.transform.localScale = new Vector3(0.65f, 0.65f, 0.65f);
             GameObject menuTextObj = new GameObject();
             menuTextObj.transform.SetParent(HUDObj.transform);
-            Text MenuText = menuTextObj.AddComponent<Text>();
+            TextMeshProUGUI MenuText = menuTextObj.AddComponent<TextMeshProUGUI>();
             MenuText.text = text;
             MenuText.fontSize = 10;
-            MenuText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            MenuText.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Arial SDF");
             MenuText.rectTransform.sizeDelta = new Vector2(260, 180);
             MenuText.rectTransform.localScale = new Vector3(0.01f, 0.01f, 1f);
             MenuText.rectTransform.localPosition = loctrans;
@@ -915,6 +916,57 @@ namespace Arrakis.Mods
             HUDObj.transform.rotation = Camera.main.transform.rotation;
             return (HUDObj, MenuText);
         }
+
+        private static GameObject ProximityAlertHub;
+        private static TextMeshProUGUI ProximityAlertHubText;
+        public static void ProximityAlert() // Took idea from ColossalCheatMenuV2 (colossal.lol) -nova
+        {
+            (ProximityAlertHub, ProximityAlertHubText) = CreateTextGUI("", "ProximityAlertHub", TextAlignmentOptions.Bottom, new Vector3(0f, 0f, 2f));
+
+            float closestDistance = float.MaxValue;
+            string distanceText = "";
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig.IsTagged())
+                {
+                    float distance = Vector3.Distance(Camera.main.transform.position, rig.transform.position);
+                    if (distance < closestDistance)
+                        closestDistance = distance;
+                }
+            }
+            if (closestDistance < 8f)
+            {
+                distanceText = "Very Close!";
+                ProximityAlertHubText.color = Color.red;
+            }
+            else if (closestDistance < 16f)
+            {
+                distanceText = "Close";
+                ProximityAlertHubText.color = Color.yellow;
+            }
+            else if (closestDistance < 20f)
+            {
+                distanceText = "Nearby";
+                ProximityAlertHubText.color = Color.cyan;
+            }
+            else
+            {
+                distanceText = "Good";
+                ProximityAlertHubText.color = Color.green;
+            }
+            ProximityAlertHubText.text = $"[{(int)closestDistance}M]\n{distanceText}";
+        }
+        public static void DisableProximityAlert()
+        {
+            if (ProximityAlertHub != null)
+            {
+                GameObject.Destroy(ProximityAlertHub);
+                GameObject.Destroy(ProximityAlertHubText);
+                ProximityAlertHubText = null;
+                ProximityAlertHub = null;
+            }
+        }
+
         private sealed class ArrayRow
         {
             public GameObject obj;

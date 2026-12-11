@@ -470,6 +470,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Tagged Name Tags", method =() => Visual.TaggedNameTags(), disableMethod =() => Visual.DisableTaggedNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows if they're tagged." },
                 new() { buttonText = "Distance Name Tags", method =() => Visual.DistanceNameTags(), disableMethod =() => Visual.DisableDistanceNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows there distance." },
 
+                new() { buttonText = "Proximity Alert", method =() => Visual.ProximityAlert(), disableMethod =() => Visual.DisableProximityAlert(), isTogglable = true, toolTip = "Shows you how far or close the tagged monkeys are." },
+
                 new() { buttonText = "Morning Time", method =() => BetterDayNightManager.instance.SetTimeOfDay(1), toolTip = "Sets your time of day to morning." },
                 new() { buttonText = "Day Time", method =() => BetterDayNightManager.instance.SetTimeOfDay(3), toolTip = "Sets your time of day to daytime." },
                 new() { buttonText = "Evening Time", method =() => BetterDayNightManager.instance.SetTimeOfDay(7), toolTip = "Sets your time of day to evening." },
