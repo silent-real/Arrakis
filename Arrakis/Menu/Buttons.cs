@@ -425,6 +425,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Invis Monkey <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.InvisMonke(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Makes you become invis when holding <color=grey>[<color=cyan>B</color>]</color>.", isKeybind = true },
                 new() { buttonText = "Toggle Invis Monkey <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.ToggleInvisMonkey(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Makes you become invis when you press <color=grey>[<color=cyan>B</color>]</color>.", isKeybind = true },
 
+                new() { buttonText = "Bees", method =() => Movement.Bees(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Turns your rig into bees." },
+
                 new() { buttonText = "Spaz Rig", method =() => Movement.SpazRig(), isTogglable = true, toolTip = "Makes your rig spaz out." },
                 new() { buttonText = "Spaz Hands", method =() => Movement.SpazHands(), isTogglable = true, toolTip = "Makes your hands spaz out." },
                 new() { buttonText = "Spaz Head", method =() => Movement.SpazHead(), isTogglable = true, toolTip = "Makes your head spaz out." },

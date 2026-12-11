@@ -20,6 +20,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Arrakis.Classes;
 using Arrakis.Extensions;
 using Arrakis.Managers;
 using Arrakis.Patches.Patchers;
@@ -466,6 +467,22 @@ namespace Arrakis.Mods
             }
             invisButtonLast = button;
         }
+
+        public static float delay;
+        public static void Bees()
+        {
+            VRRig.LocalRig.enabled = false;
+            if (Time.time > delay)
+            {
+                VRRig target = RigManager.GetRandomVRRig(false);
+                VRRig.LocalRig.transform.position = target.transform.position + Vector3.up;
+                VRRig.LocalRig.head.rigTarget.transform.LookAt(target.transform.position);
+                VRRig.LocalRig.leftHand.rigTarget.transform.position = target.transform.position;
+                VRRig.LocalRig.rightHand.rigTarget.transform.position = target.transform.position;
+                delay = Time.time + 0.6f;
+            }
+        }
+
 
         public static void SpazRig()
         {
