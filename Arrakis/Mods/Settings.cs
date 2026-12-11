@@ -271,6 +271,50 @@ namespace Arrakis
             GetIndex("Change Click Volume").overlapText = $"Change Click Volume <color=grey>[<color=cyan>{buttonclickvolume}f</color>]</color>";
         }
 
+        private static string[] gunPointerSizes = new string[] { "Small", "Default", "Large" };
+        private static int currentGunPointerSizeIndex = 0;
+        public static void ChangeGunPointerSize(bool increment = true)
+        {
+            if (increment)
+            {
+                currentGunPointerSizeIndex = (currentGunPointerSizeIndex + 1) % gunPointerSizes.Length;
+            }
+            else
+            {
+                currentGunPointerSizeIndex = (currentGunPointerSizeIndex - 1 + gunPointerSizes.Length) % gunPointerSizes.Length;
+            }
+            switch (currentGunPointerSizeIndex)
+            {
+                case 0: gunLineWidth = 0.015f; break;
+                case 1: gunLineWidth = 0.025f; break;
+                case 2: gunLineWidth = 0.035f; break;
+                default: gunLineWidth = 0.025f; break;
+            }
+            GetIndex("Change Gun Pointer Size").overlapText = $"Change Gun Pointer Size <color=grey>[<color=cyan>{gunPointerSizes[currentGunPointerSizeIndex]}</color>]</color>";
+        }
+
+        private static string[] gunWidthSizes = new string[] { "Small", "Default", "Large" };
+        private static int currentGunLineWidthSizeIndex = 0;
+        public static void ChangeGunLineWidth(bool increment = true)
+        {
+            if (increment)
+            {
+                currentGunLineWidthSizeIndex = (currentGunLineWidthSizeIndex + 1) % gunWidthSizes.Length;
+            }
+            else
+            {
+                currentGunLineWidthSizeIndex = (currentGunLineWidthSizeIndex - 1 + gunWidthSizes.Length) % gunWidthSizes.Length;
+            }
+            switch (currentGunLineWidthSizeIndex)
+            {
+                case 0: gunLineWidth = 0.015f; break;
+                case 1: gunLineWidth = 0.025f; break;
+                case 2: gunLineWidth = 0.035f; break;
+                default: gunLineWidth = 0.025f; break;
+            }
+            GetIndex("Change Gun Line Width").overlapText = $"Change Gun Line Width <color=grey>[<color=cyan>{gunWidthSizes[currentGunLineWidthSizeIndex]}</color>]</color>";
+        }
+
         private static int GunLineindex = 0;
         public static void ChangeGunline(bool increment = true)
         {
@@ -1779,6 +1823,8 @@ namespace Arrakis
             public int currentDigSize { get; set; }
             public int currentprojectilecolor { get; set; }
             public int GunLineindex { get; set; }
+            public int currentGunPointerSizeIndex { get; set; }
+            public int currentGunLineWidthSizeIndex { get; set; }
             public int AntiReportIndexRange { get; set; }
             public List<string> enabledMods { get; set; } = new List<string>();
             public List<string> favorites { get; set; } = new List<string>();
@@ -1848,6 +1894,12 @@ namespace Arrakis
 
                 GunLineindex = settings.GunLineindex - 1;
                 ChangeGunline();
+
+                currentGunPointerSizeIndex = settings.currentGunPointerSizeIndex - 1;
+                ChangeGunPointerSize();
+
+                currentGunLineWidthSizeIndex = settings.currentGunLineWidthSizeIndex - 1;
+                ChangeGunLineWidth();
 
                 AntiReportIndexRange = settings.AntiReportIndexRange - 1;
                 ChangeAntiReportRange();
