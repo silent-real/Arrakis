@@ -38,6 +38,7 @@ using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 using UnityEngine.XR;
 using static Arrakis.Extensions.VRRigExtensions;
@@ -1637,7 +1638,7 @@ namespace Arrakis.Menu
 
         public static Vector3 MidPosition;
         public static Vector3 MidVelocity;
-
+        private const string gunMaterialName = "GUI/Text Shader";
         public static (RaycastHit Ray, GameObject NewPointer) RenderGun()
         {
             Transform gunTransform = swapgunhand ? GorillaTagger.Instance.leftHandTransform : GorillaTagger.Instance.rightHandTransform;
@@ -1679,8 +1680,8 @@ namespace Arrakis.Menu
             }
 
             Renderer pointerRenderer = GunPointer.GetComponent<Renderer>();
-            if (pointerRenderer.material.shader.name != "GUI/Text Shader")
-                pointerRenderer.material.shader = Shader.Find("GUI/Text Shader");
+            if (pointerRenderer.material.shader.name != gunMaterialName)
+                pointerRenderer.material.shader = Shader.Find(gunMaterialName);
             pointerRenderer.material.color = gunLocked || GetGunInput(true) ? buttonColors[1].GetCurrentColor() : buttonColors[0].GetCurrentColor();
             Collider col = GunPointer.GetComponent<Collider>();
             if (col != null)
@@ -1689,15 +1690,24 @@ namespace Arrakis.Menu
             {
                 if (GunLine == null)
                 {
-                    GameObject lineObj = new GameObject("GunLine");
+                    GameObject lineObj = new GameObject("Arrakis_GunLine");
                     GunLine = lineObj.AddComponent<LineRenderer>();
                 }
                 GunLine.gameObject.SetActive(true);
-                if (GunLine.material.shader.name != "GUI/Text Shader")
-                    GunLine.material.shader = Shader.Find("GUI/Text Shader");
+                if (GunLine.material.shader.name != gunMaterialName)
+                    GunLine.material.shader = Shader.Find(gunMaterialName);
                 GunLine.startWidth = gunLineWidth;
                 GunLine.endWidth = gunLineWidth;
                 GunLine.useWorldSpace = true;
+
+                GunLine.textureMode = LineTextureMode.Stretch;
+                GunLine.numCapVertices = 4;
+                GunLine.numCornerVertices = 4;
+                GunLine.alignment = LineAlignment.View;
+                GunLine.generateLightingData = false;
+                GunLine.shadowCastingMode = ShadowCastingMode.Off;
+                GunLine.receiveShadows = false;
+
                 int steps = 50;
                 Vector3[] points = new Vector3[steps];
                 switch (gunLineStyle)
@@ -2040,8 +2050,8 @@ namespace Arrakis.Menu
                 }
                 if (gunLineStyle != 2 && gunLineStyle != 12)
                 {
-                    GunLine.startColor = backgroundColor.GetCurrentColor();
-                    GunLine.endColor = backgroundColor.GetCurrentColor(0.5f);
+                    GunLine.startColor = gunLocked || GetGunInput(true) ? buttonColors[1].GetCurrentColor() : buttonColors[0].GetCurrentColor();
+                    GunLine.endColor = gunLocked || GetGunInput(true) ? buttonColors[1].GetCurrentColor() : buttonColors[0].GetCurrentColor();
                 }
                 GunLine.positionCount = steps;
                 GunLine.SetPositions(points);
