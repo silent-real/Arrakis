@@ -273,7 +273,7 @@ namespace Arrakis
 
         private static string[] gunPointerSizes = new string[]
         {
-            "Tiny", "Very Small", "Small", "Default",
+            "Default", "Tiny", "Very Small", "Small",
             "Large", "Very Large", "Huge", "Extra Large"
         };
         private static int currentGunPointerSizeIndex = 0;
@@ -289,21 +289,21 @@ namespace Arrakis
             }
             switch (currentGunPointerSizeIndex)
             {
-                case 0: gunPointerSize = 0.025f; break;
-                case 1: gunPointerSize = 0.05f; break;
-                case 2: gunPointerSize = 0.075f; break;
-                case 3: gunPointerSize = 0.15f; break;
-                case 4: gunPointerSize = 0.25f; break;
-                case 5: gunPointerSize = 0.35f; break;
-                case 6: gunPointerSize = 0.45f; break;
-                case 7: gunPointerSize = 0.60f; break;
+                case 0: gunPointerSize = 0.15f; break;  // Default
+                case 1: gunPointerSize = 0.025f; break; // Tiny
+                case 2: gunPointerSize = 0.05f; break;  // Very Small
+                case 3: gunPointerSize = 0.075f; break; // Small
+                case 4: gunPointerSize = 0.25f; break;  // Large
+                case 5: gunPointerSize = 0.35f; break;  // Very Large
+                case 6: gunPointerSize = 0.45f; break;  // Huge
+                case 7: gunPointerSize = 0.60f; break;  // Extra Large
             }
             GetIndex("Change Gun Pointer Size").overlapText = $"Change Gun Pointer Size <color=grey>[<color=cyan>{gunPointerSizes[currentGunPointerSizeIndex]}</color>]</color>";
         }
 
         private static string[] gunWidthSizes = new string[]
         {
-            "Tiny", "Very Small", "Small", "Default",
+            "Default", "Tiny", "Very Small", "Small",
             "Large", "Very Large", "Huge", "Extra Large"
         };
         private static int currentGunLineWidthSizeIndex = 0;
@@ -319,14 +319,14 @@ namespace Arrakis
             }
             switch (currentGunLineWidthSizeIndex)
             {
-                case 0: gunLineWidth = 0.0025f; break;
-                case 1: gunLineWidth = 0.005f; break;
-                case 2: gunLineWidth = 0.01f; break;
-                case 3: gunLineWidth = 0.025f; break;
-                case 4: gunLineWidth = 0.035f; break;
-                case 5: gunLineWidth = 0.045f; break;
-                case 6: gunLineWidth = 0.06f; break;
-                case 7: gunLineWidth = 0.08f; break;
+                case 0: gunLineWidth = 0.025f; break;  // Default
+                case 1: gunLineWidth = 0.0025f; break; // Tiny
+                case 2: gunLineWidth = 0.005f; break;  // Very Small
+                case 3: gunLineWidth = 0.01f; break;   // Small
+                case 4: gunLineWidth = 0.035f; break;  // Large
+                case 5: gunLineWidth = 0.045f; break;  // Very Large
+                case 6: gunLineWidth = 0.06f; break;   // Huge
+                case 7: gunLineWidth = 0.08f; break;   // Extra Large
             }
             GetIndex("Change Gun Line Width").overlapText = $"Change Gun Line Width <color=grey>[<color=cyan>{gunWidthSizes[currentGunLineWidthSizeIndex]}</color>]</color>";
         }
