@@ -370,7 +370,7 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
         private static void Copy()
         {
             GUIUtility.systemCopyBuffer = query;
-            NotificationManager.SendNotification("Copied text.", 2f, NotificationManager.DefaultBarColor);
+            NotificationManager.SendNotification("Arrakis", "Copied text.", 2f, NotificationManager.DefaultBarColor);
         }
 
         private static void Paste() =>
@@ -395,7 +395,7 @@ namespace Arrakis.Managers // ported from JupiterX (https://user44504.na.imgto.l
             List<ButtonInfo> results = GetResults(query);
             if (results.Count == 0)
             {
-                NotificationManager.SendNotification($"No results for \"{query}\".", 3f, NotificationManager.DisabledColor);
+                NotificationManager.SendNotification("Arrakis", $"No results for \"{query}\".", 3f, NotificationManager.DisabledColor);
                 return;
             }
             ButtonInfo top = results[0];

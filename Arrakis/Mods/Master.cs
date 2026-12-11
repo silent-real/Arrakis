@@ -53,7 +53,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -69,7 +69,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -85,7 +85,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -105,7 +105,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -136,7 +136,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
             }
@@ -191,7 +191,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
             }
@@ -220,7 +220,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
             }
@@ -252,7 +252,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
             }
@@ -456,7 +456,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> You are not master client this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             var lava = InfectionLavaController.ActiveControllers.FirstOrDefault();
@@ -493,17 +493,17 @@ namespace Arrakis.Mods
         {
             if (!SubscriptionManager.Instance.subData[VRRig.LocalRig.Creator].active)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not a VIM subscriber this mod will not work. [Unlock vim sub mod will NOT make this work.]");
+                NotificationManager.SendNotification("Arrakis", "You are not a VIM subscriber this mod will not work. [Unlock vim sub mod will NOT make this work.].", 2.5f, Color.yellow);
                 return;
             }
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             if (!NetworkSystem.Instance.CurrentRoom.isPublic)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> Room is not private this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "Room is not private this mod will not work", 2.5f, Color.yellow);
                 return;
             }
             NetworkSystem.Instance.PlayerListOthers.ForEach(p => RoomControls.KickPlayer(p.ActorNumber));
@@ -512,14 +512,14 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
             {
                 if (BetterDayNightManager.instance.photonView == null)
                 {
-                    NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> BetterDayNightManager.instance.photonView is null.");
+                    NotificationManager.SendNotification("Arrakis", "BetterDayNightManager instance is null.", 2.5f, Color.yellow);
                     return;
                 }
                 PhotonNetwork.Destroy(BetterDayNightManager.instance.photonView);
@@ -529,14 +529,14 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
             {
                 if (CrittersManager.instance.GetView == null)
                 {
-                    NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> CrittersManager.instance.GetView is null.");
+                    NotificationManager.SendNotification("Arrakis", "CrittersManager instance is null.", 2.5f, Color.yellow);
                     return;
                 }
                 PhotonNetwork.Destroy(CrittersManager.instance.GetView);
@@ -565,7 +565,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void SpawnRedLucy()
@@ -579,7 +579,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void DespawnLucy()
@@ -591,7 +591,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void FastLucy()
@@ -602,7 +602,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void SlowLucy()
@@ -613,7 +613,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void BreakLucy()
@@ -625,7 +625,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -647,7 +647,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         private static float lucyspaztarget = 0f;
@@ -665,7 +665,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -684,7 +684,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
             }
@@ -707,7 +707,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
 
@@ -733,7 +733,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                     }
                 }
 
@@ -774,7 +774,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 Toggle("Spaz Paintbrawl");
                 return;
             }
@@ -783,7 +783,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -795,7 +795,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -808,7 +808,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -820,7 +820,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -832,7 +832,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -844,7 +844,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -856,7 +856,7 @@ namespace Arrakis.Mods
         {
             if (!PhotonNetwork.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master this mod will not work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
                 return;
             }
             else
@@ -894,7 +894,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void ReallyFastBroomSticks()
@@ -908,7 +908,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void SlowBroomSticks()
@@ -922,7 +922,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void NormalSpeedBroomSticks()
@@ -936,7 +936,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }
         public static void GrabBroomSticks()
@@ -954,7 +954,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=yellow>ARRAKIS</color><color=grey>]</color> You are not master client this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not master client this mod wont work.", 2.5f, Color.yellow);
             }
         }*/
     }

@@ -114,7 +114,7 @@ namespace Arrakis.Menu
 
             if (ServerData.lockdown)
             {
-                NotificationManager.SendNotification("Arrakis has been locked down to prevent any bans etc.", NotificationDelay, NotificationManager.DisabledColor);
+                NotificationManager.SendNotification("Arrakis", "Arrakis has been locked down to prevent any bans etc.", NotificationDelay, NotificationManager.DisabledColor);
                 if (menu != null)
                     GameObject.Destroy(menu);
             }
@@ -595,7 +595,7 @@ namespace Arrakis.Menu
             string rank = adminname == "NOVA" ? "Owner"
                 : (adminname == "SLEEPY" ? SpecialCases[UnityEngine.Random.Range(0, SpecialCases.Length)]
                 : "Admin");
-            NotificationManager.SendNotification($"Welcome {adminname} ({rank}), admin mods have been enabled.", 2f, NotificationManager.FavoriteColor);
+            NotificationManager.SendNotification("Arrakis", $"Welcome {adminname} ({rank}), admin mods have been enabled.", 2f, NotificationManager.FavoriteColor);
         }
 
         public static void CreateMenu()
@@ -1349,11 +1349,11 @@ namespace Arrakis.Menu
             {
                 if (button.detected)
                 {
-                    NotificationManager.SendNotification("This mod is detected and has been disabled.", NotificationDelay, NotificationManager.DisabledColor);
+                    NotificationManager.SendNotification("Arrakis", "This mod is detected and has been disabled.", NotificationDelay, NotificationManager.DisabledColor);
                 }
                 if (button.patched)
                 {
-                    NotificationManager.SendNotification("This mod is detected and has been disabled.", NotificationDelay, NotificationManager.FavoriteColor);
+                    NotificationManager.SendNotification("Arrakis", "This mod is detected and has been disabled.", NotificationDelay, NotificationManager.FavoriteColor);
                 }
             }
 
@@ -1384,13 +1384,13 @@ namespace Arrakis.Menu
                     {
                         favorites.Remove(buttonText);
                         VRRig.LocalRig.PlayHandTapLocal(35, rightHanded, 0.6f);
-                        NotificationManager.SendNotification("Removed from favorites.", NotificationDelay, NotificationManager.FavoriteColor);
+                        NotificationManager.SendNotification("Arrakis", "Removed from favorites.", NotificationDelay, NotificationManager.FavoriteColor);
                     }
                     else
                     {
                         favorites.Add(buttonText);
                         VRRig.LocalRig.PlayHandTapLocal(35, rightHanded, 0.6f);
-                        NotificationManager.SendNotification("Added to favorites.", NotificationDelay, NotificationManager.FavoriteColor);
+                        NotificationManager.SendNotification("Arrakis", "Added to favorites.", NotificationDelay, NotificationManager.FavoriteColor);
                     }
                     ReloadMenu();
                     return;
@@ -1404,13 +1404,13 @@ namespace Arrakis.Menu
                 {
                     quickactions.Add(actionButton);
                     VRRig.LocalRig.PlayHandTapLocal(50, rightHanded, 0.4f);
-                    NotificationManager.SendNotification("Added quick action button.", NotificationDelay, true);
+                    NotificationManager.SendNotification("Arrakis", "Added quick action button.", NotificationDelay, Color.yellow);
                 }
                 else
                 {
                     quickactions.Remove(actionButton);
                     VRRig.LocalRig.PlayHandTapLocal(48, rightHanded, 0.4f);
-                    NotificationManager.SendNotification("Removed quick action button.", NotificationDelay, false);
+                    NotificationManager.SendNotification("Arrakis", "Removed quick action button.", NotificationDelay, Color.yellow);
                 }
                 ReloadMenu();
                 return;
@@ -2696,7 +2696,7 @@ namespace Arrakis.Menu
                             }
                         }
                         LoadRooms();
-                        NotificationManager.SendNotification("Deleted all saved rooms.", NotificationDelay, NotificationManager.DisabledColor);
+                        NotificationManager.SendNotification("Rooms", "Deleted all saved rooms.", NotificationDelay, NotificationManager.DisabledColor);
                     });
                 }, isTogglable = false, toolTip = "Deletes all saved room files." } };
             foreach (var roomFile in new DirectoryInfo($"{PluginInfo.BaseDirectory}\\Rooms").GetFiles())
@@ -2865,7 +2865,7 @@ namespace Arrakis.Menu
         {
             currentRoomName = PhotonNetwork.CurrentRoom.Name;
             if (!disableroomnotifications)
-                NotificationManager.SendNotification($"Joined room {currentRoomName}", NotificationDelay, true);
+                NotificationManager.SendNotification("System", $"Joined room {currentRoomName}", NotificationDelay, Color.cyan);
             reconnectingRoomName = PhotonNetwork.CurrentRoom.Name;
             OnMasterClientSwitch(NetworkSystem.Instance.MasterClient);
         }
@@ -2875,7 +2875,7 @@ namespace Arrakis.Menu
             if (clearNotificationsOnDisconnect)
                 NotificationManager.ClearAllNotifications();
             else if (!disableroomnotifications)
-                NotificationManager.SendNotification($"Left room {currentRoomName}", NotificationDelay, false);
+                NotificationManager.SendNotification("System", $"Left room {currentRoomName}", NotificationDelay, Color.red);
             currentRoomName = "";
             Visual.CleanPool();
         }
@@ -2885,7 +2885,7 @@ namespace Arrakis.Menu
             GetIndex("MasterLabel").overlapText = NetworkSystem.Instance.LocalPlayer.IsMasterClient ? "You are master client" : "You are not master client";
             if (NetworkSystem.Instance.LocalPlayer.IsMasterClient)
             {
-                NotificationManager.SendNotification("You are now master client", 3f, NotificationManager.FavoriteColor);
+                NotificationManager.SendNotification("System", "You are now master client", 3f, NotificationManager.FavoriteColor);
             }
         }
 
@@ -2893,7 +2893,7 @@ namespace Arrakis.Menu
         {
             if (plr != NetworkSystem.Instance.LocalPlayer)
             {
-                NotificationManager.SendNotification($"{plr.NickName} joined", NotificationDelay, true);
+                NotificationManager.SendNotification("System", $"{plr.NickName} joined", NotificationDelay, Color.cyan);
             }
         }
 
@@ -2902,7 +2902,7 @@ namespace Arrakis.Menu
             if (plr != NetworkSystem.Instance.LocalPlayer)
             {
                 if (!string.IsNullOrEmpty(currentRoomName) && PhotonNetwork.InRoom)
-                    NotificationManager.SendNotification($"{plr.NickName} left", NotificationDelay, false);
+                    NotificationManager.SendNotification("System", $"{plr.NickName} left", NotificationDelay, Color.red);
                 if (plr.VRRig2() != null)
                 {
                     Visual.CleanPool(plr.VRRig2());

@@ -20,6 +20,7 @@
 
 using Arrakis.Notifications;
 using HarmonyLib;
+using UnityEngine;
 using static Arrakis.Settings;
 
 namespace Arrakis.Patches
@@ -34,7 +35,7 @@ namespace Arrakis.Patches
             {
                 if (isSelf)
                 {
-                    NotificationManager.SendNotification($"<color=yellow>[ANTICHEAT]</color> Reported {susNick} for {susReason}.", 4f);
+                    NotificationManager.SendNotification("AntiCheat", $"Reported {susNick} for {susReason}.", 4f, Color.yellow);
                     CustomConsole.Log($"AntiCheat Reported {susNick}, {susId} for {susReason}", CustomConsole.LogType.Info);
                 }
             }
@@ -42,7 +43,7 @@ namespace Arrakis.Patches
             {
                 if (!isSelf)
                 {
-                    NotificationManager.SendNotification($"<color=yellow>[ANTICHEAT]</color> Reported {susNick} for {susReason}.", 4f);
+                    NotificationManager.SendNotification("AntiCheat", $"Reported {susNick} for {susReason}.", 4f, Color.yellow);
                     CustomConsole.Log($"AntiCheat Reported {susNick}, {susId} for {susReason}", CustomConsole.LogType.Info);
                 }
             }

@@ -109,7 +109,7 @@ namespace Arrakis.Classes
                     button.detected = true;
                     button.overlapText = overlap + " <color=grey>[</color><color=red>DETECTED</color><color=grey>]</color>";
                     button.isTogglable = false;
-                    button.method = () => NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> This mod is <color=red>detected</color>.");
+                    button.method = () => NotificationManager.SendNotification("Arrakis", "This mod is detected.", 2f, Color.red);
                     button.enableMethod = button.method;
                     button.disableMethod = button.method;
                 }
@@ -135,7 +135,7 @@ namespace Arrakis.Classes
                     button.patched = true;
                     button.overlapText = overlap + " <color=grey>[</color><color=yellow>PATCHED</color><color=grey>]</color>";
                     button.isTogglable = false;
-                    button.method = () => NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> This mod is <color=yellow>patched</color>.");
+                    button.method = () => NotificationManager.SendNotification("Arrakis", "This mod is patched.", 3f, Color.yellow);
                     button.enableMethod = button.method;
                     button.disableMethod = button.method;
                 }
@@ -175,14 +175,14 @@ namespace Arrakis.Classes
                             if (!showprompt)
                             {
                                 showprompt = true;
-                                NotificationManager.SendNotification("<color=cyan>[UPDATE]</color> Arrakis Needs a update please update.");
+                                NotificationManager.SendNotification("Arrakis", "Arrakis Needs a update please update.", 5f, Color.cyan);
                                 Prompt($"Arrakis is on version {PluginInfo.Version} it needs to be on version {serverversion}, would you like to update the menu.", () =>
                                 {
                                     Process.Start($"https://github.com/silent-real/Arrakis/releases/tag/V{serverversion}");
-                                    NotificationManager.SendNotification("<color=cyan>[UPDATE]</color> Please check your computer for latest install.");
+                                    NotificationManager.SendNotification("Arrakis", "Please check your computer for latest install.", 5f, Color.cyan);
                                 }, () =>
                                 {
-                                    NotificationManager.SendNotification("<color=cyan>[UPDATE]</color> Make sure to update the menu later.");
+                                    NotificationManager.SendNotification("Arrakis", "Make sure to update the menu later.", 5f, Color.cyan);
                                 });
                             }
                         }

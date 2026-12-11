@@ -37,19 +37,19 @@ namespace Arrakis.Mods
         {
             if (CustomMapLoader.IsLoading())
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>INFO</color><color=grey>]</color> Map is loading please wait.");
+                NotificationManager.SendNotification("Arrakis", $"Map is loading please wait.", 2f, Color.cyan);
                 return;
             }
             long mapId = CustomMapLoader.GetLoadingMapModId();
             if (mapId <= 0)
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>INFO</color><color=grey>]</color> Please load a map first.");
+                NotificationManager.SendNotification("Arrakis", $"Please load a map first.", 2f, Color.cyan);
                 return;
             }
             string script = CustomMapLoader.GetLuauGamemodeScript();
             if (string.IsNullOrEmpty(script))
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>WARNING</color><color=grey>]</color> Map script is empty.");
+                NotificationManager.SendNotification("Arrakis", $"Map script is empty.", 2f, Color.cyan);
                 return;
             }
             try
@@ -58,11 +58,11 @@ namespace Arrakis.Mods
                 string fileName = $"Map_{mapId}.luau";
                 string fullPath = Path.Combine(folderPath, fileName);
                 File.WriteAllText(fullPath, script, new UTF8Encoding(false));
-                NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>INFO</color><color=grey>]</color> Saved map file to {fullPath}.");
+                NotificationManager.SendNotification("Arrakis", $"Saved map file to {fullPath}.", 2f, Color.cyan);
             }
             catch (Exception ex)
             {
-                NotificationManager.SendNotification($"<color=grey>[</color><color=red>ERROR</color><color=grey>]</color> Error getting file {ex.Message}.");
+                NotificationManager.SendNotification("Arrakis", $"Error saving file check bepinex console.", 2f, Color.red);
                 CustomConsole.Log($"Failed to write Luau script for map {mapId}: {ex.Message}", CustomConsole.LogType.Error);
             }
         }

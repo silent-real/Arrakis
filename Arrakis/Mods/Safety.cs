@@ -105,7 +105,7 @@ namespace Arrakis.Mods
                                 continue;
                         }
                         ReportCooldowns[playerName] = Time.time;
-                        NotificationManager.SendNotification("AntiReport", $"{playerName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
+                        NotificationManager.SendNotification("AntiReport", $"{playerName} Attempted to report you.", 3f, Color.yellow);
                     }
                 }
             }
@@ -132,7 +132,7 @@ namespace Arrakis.Mods
                         VRRig reporter = RigManager.GetVRRigFromPlayer(sender);
                         if (Vector3.Distance(reporter.leftHandTransform.position, reporter.rightHandTransform.position) < 0.1f)
                         {
-                            NotificationManager.SendNotification("AntiReport", $"{reporter.Creator.NickName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
+                            NotificationManager.SendNotification("AntiReport", $"{reporter.Creator.NickName} Attempted to report you.", 3f, Color.yellow);
                             NetworkSystem.Instance.ReturnToSinglePlayer();
                         }
                     }
@@ -185,7 +185,7 @@ namespace Arrakis.Mods
                     if (disR < AntiReportRange || disL < AntiReportRange)
                     {
                         triggered = true;
-                        NotificationManager.SendNotification("AntiReport", $"{rig.Creator.NickName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
+                        NotificationManager.SendNotification("AntiReport", $"{rig.Creator.NickName} Attempted to report you.", 3f, Color.yellow);
                         method.Invoke();
                     }
                 }
@@ -297,7 +297,7 @@ namespace Arrakis.Mods
                     {
                         if (rig._playerOwnedCosmetics.Concat().Contains("LBAAK.") || rig._playerOwnedCosmetics.Concat().Contains("LMAPY.") || rig._playerOwnedCosmetics.Concat().Contains("LBAAD."))
                         {
-                            NotificationManager.SendNotification($"<color=yellow>[ANTIREPORT]</color> {rig.Creator.NickName} has one of the sticks or admin badge there id has been saved to a file.");
+                            NotificationManager.SendNotification("Anti Moderator", $"{rig.Creator.NickName} has one of the sticks or admin badge there id has been saved to a file.", 4f, Color.yellow);
                             Color pc = rig.playerColor;
                             string content = $"RoomName: {PhotonNetwork.CurrentRoom.Name}\nNickName: {rig.Creator.NickName}\nUserID: {rig.Creator.UserId}\nColor: {string.Format("R: {0}, G: {1}, B: {2}", pc.r * 9, pc.g * 9, pc.b * 9)}";
                             File.WriteAllText($"{PluginInfo.BaseDirectory}/Antis/Staff/{rig.Creator.NickName}.txt", content);
@@ -318,7 +318,7 @@ namespace Arrakis.Mods
                     {
                         if (rig._playerOwnedCosmetics.Concat().Contains("LBADE.") || rig._playerOwnedCosmetics.Concat().Contains("LBAGS.") || rig._playerOwnedCosmetics.Concat().Contains("LBANI."))
                         {
-                            NotificationManager.SendNotification($"<color=yellow>[ANTIREPORT]</color> {rig.Creator.NickName} has the moderatorstick there id has been saved to a file.");
+                            NotificationManager.SendNotification("Anti Content Creator", $"{rig.Creator.NickName} has one of the sticks or admin badge there id has been saved to a file.", 4f, Color.yellow);
                             Color pc = rig.playerColor;
                             string content = $"RoomName: {PhotonNetwork.CurrentRoom.Name}\nNickName: {rig.Creator.NickName}\nUserID: {rig.Creator.UserId}\nColor: {string.Format("R: {0}, G: {1}, B: {2}", pc.r * 9, pc.g * 9, pc.b * 9)}";
                             File.WriteAllText($"{PluginInfo.BaseDirectory}/Antis/ContentCreators/{rig.Creator.NickName}.txt", content);

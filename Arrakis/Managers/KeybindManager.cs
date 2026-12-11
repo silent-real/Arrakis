@@ -138,7 +138,7 @@ namespace Arrakis.Managers
         {
             ButtonInfo b = Listening;
             Listening = null;
-            NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>KEYBIND</color><color=grey>]</color> {b.buttonText} → {BindText(b)}", NotificationDelay);
+            NotificationManager.SendNotification("Keybind", $"{b.buttonText} → {BindText(b)}", NotificationDelay, Color.cyan);
             ReloadMenu();
         }
 

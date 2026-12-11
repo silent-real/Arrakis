@@ -71,7 +71,7 @@ namespace Arrakis.Mods
                         }
                         else
                         {
-                            NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                            NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
                         }
                     }
                 }
@@ -95,7 +95,7 @@ namespace Arrakis.Mods
                     }
                     else
                     {
-                        NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                        NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
                     }
                 }
 
@@ -138,7 +138,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
             }
         }
 
@@ -158,7 +158,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
             }
         }
 
@@ -181,7 +181,7 @@ namespace Arrakis.Mods
                         }
                         else
                         {
-                            NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                            NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
                         }
                     }
                 }
@@ -203,7 +203,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
             }
         }
 
@@ -254,7 +254,7 @@ namespace Arrakis.Mods
                         }
                         else
                         {
-                            NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                            NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
                         }
                     }
                 }
@@ -276,7 +276,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
             }
         }
         public static void GuardianFreezeAll()
@@ -295,7 +295,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
             }
         }
         public static void GuardianFreezeGun()
@@ -317,7 +317,7 @@ namespace Arrakis.Mods
                         }
                         else
                         {
-                            NotificationManager.SendNotification("<color=grey>[<color=yellow>ARRAKIS</color><color=grey>]</color> You are not guardian this mod wont work.");
+                            NotificationManager.SendNotification("Arrakis", "You are not guardian this mod wont work.", 3f, Color.yellow);
                         }
                     }
                 }
@@ -558,7 +558,7 @@ namespace Arrakis.Mods
         {
             if (!NetworkSystem.Instance.SessionIsPrivate)
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=red>ERROR</color><color=grey>]</color> You must be in a private room.");
+                NotificationManager.SendNotification("Arrakis", "You must be in a private room.", 3f, Color.red);
                 return;
             }
             GorillaComputer.instance.OnGroupJoinButtonPress(0, GorillaComputer.instance.friendJoinCollider);
@@ -664,7 +664,7 @@ namespace Arrakis.Mods
 			}
             else
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=red>ERROR</color><color=grey>]</color> You are master client");
+                NotificationManager.SendNotification("Arrakis", "You are master client.", 3f, Color.red);
                 Toggle("Schizophrenic Master");
             }
         }

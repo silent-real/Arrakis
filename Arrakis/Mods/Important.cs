@@ -200,7 +200,7 @@ namespace Arrakis.Mods
             }
             string finalPath = Path.Combine(path, SanitizeFileName(roomName) + ".txt");
             File.AppendAllText(finalPath, info.ToString());
-            NotificationManager.SendNotification($"<color=grey>[</color><color=cyan>INFO</color><color=grey>]</color> Saved player info to: {finalPath}.");
+            NotificationManager.SendNotification("Arrakis", $"Saved player info to: {finalPath}.", 3f, Color.cyan);
         }
 
         private static string SanitizeFileName(string name)

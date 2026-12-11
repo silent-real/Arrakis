@@ -414,7 +414,7 @@ namespace Arrakis.Mods
                 return;
             if (!VRRig.LocalRig.IsTagged())
             {
-                NotificationManager.SendNotification("<color=grey>[</color><color=cyan>ARRAKIS</color><color=grey>]</color> You are not tagged.");
+                NotificationManager.SendNotification("Arrakis", "You are not tagged.", 2f, Color.cyan);
                 VRRig.LocalRig.enabled = true;
                 return;
             }

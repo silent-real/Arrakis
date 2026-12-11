@@ -901,7 +901,7 @@ namespace Arrakis.Mods
             }
             else
             {
-                NotificationManager.SendNotification("<color=red>[ERROR]</color> You are not in city or mountains.");
+                NotificationManager.SendNotification("Arrakis", "You are not in city or mountains.", 2f, Color.red);
             }
         }
 
