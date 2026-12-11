@@ -858,6 +858,7 @@ namespace Arrakis.Mods
         }
 
         public static string _leavesName;
+        private const int currentLeavesIndex = 2;
         public static string LeavesName
         {
             get
@@ -867,7 +868,7 @@ namespace Arrakis.Mods
                     var forest = GameObject.Find("Environment Objects/LocalObjects_Prefab/Forest");
                     _leavesName = forest.GetComponentsInChildren<Transform>(true)
                     .Where(t => t.name.StartsWith("UnityTempFile") && t.parent != null && t.parent == forest.transform)
-                    .GroupBy(t => t.name).Where(g => g.Count() == 3)
+                    .GroupBy(t => t.name).Where(g => g.Count() == currentLeavesIndex)
                     .OrderByDescending(g => g.First().GetSiblingIndex()).FirstOrDefault()?.Key ?? "UnityTempFile";
                 }
                 return _leavesName;
