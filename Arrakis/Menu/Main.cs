@@ -2079,7 +2079,7 @@ namespace Arrakis.Menu
         private static GameObject GunPointer;
         private static LineRenderer GunLine;
 
-        public static float NotificationDelay = 1f;
+        public static float NotificationDelay = 2f;
 
         public static string currentRoomName = "";
         public static string reconnectingRoomName = "";

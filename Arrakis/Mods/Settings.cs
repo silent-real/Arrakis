@@ -233,7 +233,7 @@ namespace Arrakis
 
             switch (NotiDelayIndex)
             {
-                case 0: NotificationDelay = 1f; break; // Default
+                case 0: NotificationDelay = 2f; break; // Default
                 case 1: NotificationDelay = 5f; break; // Slow
                 case 2: NotificationDelay = 10f; break; // Very Slow
                 case 3: NotificationDelay = 0.4f; break; // Fast
