@@ -1619,8 +1619,8 @@ namespace Arrakis.Menu
         public static bool gunLocked;
         public static VRRig lockTarget;
         public static int gunLineStyle = 0;
-        public static float gunPointerSize = 0.15f; // ill add a setting for this later -sleepy
-        public static float gunLineWidth = 0.025f; // ill add a setting for this later -sleepy
+        public static float gunPointerSize = 0.15f;
+        public static float gunLineWidth = 0.025f;
         public static bool swapgunhand = false;
         public static bool gunPointerTrail = false;
 
