@@ -33,7 +33,6 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
-using UnityEngine.Animations.Rigging;
 using static Arrakis.Menu.Main;
 using static Arrakis.Settings;
 
@@ -81,24 +80,32 @@ namespace Arrakis.Mods
             }
         }
 
+        private static readonly Dictionary<string, float> ReportCooldowns = new Dictionary<string, float>();
+        private const float ReportDistance = 0.25f;
+        private const float NotificationCooldown = 3f;
         public static void ReportNotification()
         {
-            if (NetworkSystem.Instance.InRoom)
+            if (!NetworkSystem.Instance.InRoom)
+                return;
+            foreach (GorillaPlayerScoreboardLine line in GorillaScoreboardTotalUpdater.allScoreboardLines.Where(line => line.linePlayer == NetworkSystem.Instance.LocalPlayer))
             {
-                foreach (GorillaPlayerScoreboardLine line in GorillaScoreboardTotalUpdater.allScoreboardLines.Where(line => line.linePlayer == NetworkSystem.Instance.LocalPlayer))
+                Transform reportButton = line.reportButton.transform;
+                foreach (VRRig rig in VRRigCache.ActiveRigs)
                 {
-                    Transform reportButton = line.reportButton.transform;
-                    bool triggered = false;
-                    foreach (VRRig rig in VRRigCache.ActiveRigs.Where(rig => rig != null && rig != VRRig.LocalRig))
+                    if (rig == null || rig == VRRig.LocalRig || rig.Creator == null)
+                        continue;
+                    string playerName = rig.Creator.NickName;
+                    float disR = Vector3.Distance(reportButton.position, rig.rightHandTransform.position);
+                    float disL = Vector3.Distance( reportButton.position, rig.leftHandTransform.position);
+                    if (disR < ReportDistance || disL < ReportDistance)
                     {
-                        if (triggered) break;
-                        float disR = Vector3.Distance(reportButton.position, rig.rightHandTransform.position);
-                        float disL = Vector3.Distance(reportButton.position, rig.leftHandTransform.position);
-                        if (disR < 0.25f || disL < 0.25f)
+                        if (ReportCooldowns.TryGetValue(playerName, out float lastTime))
                         {
-                            triggered = true;
-                            NotificationManager.SendNotification($"<color=yellow>[ANTIREPORT]</color> {rig.Creator.NickName} Attempted to report you.");
+                            if (Time.time - lastTime < NotificationCooldown)
+                                continue;
                         }
+                        ReportCooldowns[playerName] = Time.time;
+                        NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {playerName} Attempted to report you.");
                     }
                 }
             }
@@ -125,7 +132,7 @@ namespace Arrakis.Mods
                         VRRig reporter = RigManager.GetVRRigFromPlayer(sender);
                         if (Vector3.Distance(reporter.leftHandTransform.position, reporter.rightHandTransform.position) < 0.1f)
                         {
-                            NotificationManager.SendNotification($"<color=yellow>[ANTIREPORT]</color> {reporter.Creator.NickName} Attempted to report you.");
+                            NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {reporter.Creator.NickName} Attempted to report you.");
                             NetworkSystem.Instance.ReturnToSinglePlayer();
                         }
                     }
@@ -178,7 +185,7 @@ namespace Arrakis.Mods
                     if (disR < AntiReportRange || disL < AntiReportRange)
                     {
                         triggered = true;
-                        NotificationManager.SendNotification($"<color=yellow>[ANTIREPORT]</color> {rig.Creator.NickName} Attempted to report you.");
+                        NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {rig.Creator.NickName} Attempted to report you.");
                         method.Invoke();
                     }
                 }
