@@ -271,7 +271,7 @@ namespace Arrakis
             GetIndex("Change Click Volume").overlapText = $"Change Click Volume <color=grey>[<color=cyan>{buttonclickvolume}f</color>]</color>";
         }
 
-        private static string[] gunPointerSizes = new string[] { "Small", "Default", "Large" };
+        private static string[] gunPointerSizes = new string[] { "Default", "Small", "Large" };
         private static int currentGunPointerSizeIndex = 0;
         public static void ChangeGunPointerSize(bool increment = true)
         {
@@ -285,15 +285,14 @@ namespace Arrakis
             }
             switch (currentGunPointerSizeIndex)
             {
-                case 0: gunLineWidth = 0.015f; break;
-                case 1: gunLineWidth = 0.025f; break;
-                case 2: gunLineWidth = 0.035f; break;
-                default: gunLineWidth = 0.025f; break;
+                case 0: gunPointerSize = 0.15f; break;
+                case 1: gunPointerSize = 0.05f; break;
+                case 2: gunPointerSize = 0.35f; break;
             }
             GetIndex("Change Gun Pointer Size").overlapText = $"Change Gun Pointer Size <color=grey>[<color=cyan>{gunPointerSizes[currentGunPointerSizeIndex]}</color>]</color>";
         }
 
-        private static string[] gunWidthSizes = new string[] { "Small", "Default", "Large" };
+        private static string[] gunWidthSizes = new string[] { "Default", "Small", "Large" };
         private static int currentGunLineWidthSizeIndex = 0;
         public static void ChangeGunLineWidth(bool increment = true)
         {
@@ -307,10 +306,9 @@ namespace Arrakis
             }
             switch (currentGunLineWidthSizeIndex)
             {
-                case 0: gunLineWidth = 0.015f; break;
-                case 1: gunLineWidth = 0.025f; break;
-                case 2: gunLineWidth = 0.035f; break;
-                default: gunLineWidth = 0.025f; break;
+                case 0: gunLineWidth = 0.025f; break;
+                case 1: gunLineWidth = 0.005f; break;
+                case 2: gunLineWidth = 0.045f; break;
             }
             GetIndex("Change Gun Line Width").overlapText = $"Change Gun Line Width <color=grey>[<color=cyan>{gunWidthSizes[currentGunLineWidthSizeIndex]}</color>]</color>";
         }
