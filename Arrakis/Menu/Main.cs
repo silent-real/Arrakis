@@ -1626,8 +1626,13 @@ namespace Arrakis.Menu
 
         public static bool GetGunInput(bool isShooting)
         {
-            return isShooting ? swapgunhand ? ControllerInputPoller.instance.leftControllerTriggerButton : ControllerInputPoller.instance.rightControllerTriggerButton || Mouse.current.leftButton.isPressed :
-                swapgunhand ? ControllerInputPoller.instance.leftGrab : ControllerInputPoller.instance.rightGrab || Mouse.current.rightButton.isPressed;
+            if (shouldBePC)
+            {
+                return isShooting ? Mouse.current.leftButton.isPressed : Mouse.current.rightButton.isPressed;
+            }
+            return isShooting
+                ? (swapgunhand ? ControllerInputPoller.instance.leftControllerTriggerButton : ControllerInputPoller.instance.rightControllerTriggerButton)
+                : (swapgunhand ? ControllerInputPoller.instance.leftGrab : ControllerInputPoller.instance.rightGrab);
         }
 
         public static Vector3 MidPosition;
