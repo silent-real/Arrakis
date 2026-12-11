@@ -909,7 +909,8 @@ namespace Arrakis.Mods
             MenuText.rectTransform.sizeDelta = new Vector2(260, 180);
             MenuText.rectTransform.localScale = new Vector3(0.01f, 0.01f, 1f);
             MenuText.rectTransform.localPosition = loctrans;
-            MenuText.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Arial SDF");
+            MenuText.font = Resources.FindObjectsOfTypeAll<TMP_FontAsset>()
+                .FirstOrDefault(f => f.name.ToLower().Contains("utopium"));
             if (MenuText.fontSharedMaterial != null)
             {
                 Material mat = new Material(MenuText.fontSharedMaterial);
