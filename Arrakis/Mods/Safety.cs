@@ -105,7 +105,7 @@ namespace Arrakis.Mods
                                 continue;
                         }
                         ReportCooldowns[playerName] = Time.time;
-                        NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {playerName} Attempted to report you.");
+                        NotificationManager.SendNotification("AntiReport", $"{playerName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
                     }
                 }
             }
@@ -132,7 +132,7 @@ namespace Arrakis.Mods
                         VRRig reporter = RigManager.GetVRRigFromPlayer(sender);
                         if (Vector3.Distance(reporter.leftHandTransform.position, reporter.rightHandTransform.position) < 0.1f)
                         {
-                            NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {reporter.Creator.NickName} Attempted to report you.");
+                            NotificationManager.SendNotification("AntiReport", $"{reporter.Creator.NickName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
                             NetworkSystem.Instance.ReturnToSinglePlayer();
                         }
                     }
@@ -185,7 +185,7 @@ namespace Arrakis.Mods
                     if (disR < AntiReportRange || disL < AntiReportRange)
                     {
                         triggered = true;
-                        NotificationManager.SendNotification($"<color=grey>[</color><color=yellow>ANTIREPORT</color><color=grey>]</color> {rig.Creator.NickName} Attempted to report you.");
+                        NotificationManager.SendNotification("AntiReport", $"{rig.Creator.NickName} Attempted to report you.", 3f, NotificationManager.FavoriteColor);
                         method.Invoke();
                     }
                 }

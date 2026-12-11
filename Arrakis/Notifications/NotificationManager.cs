@@ -317,6 +317,12 @@ namespace Arrakis.Notifications
             SendNotification(text, duration, bar);
         }
 
+        public static void SendNotification(string prefix, string text, float duration = -1f, Color? color = null)
+        {
+            string notiText = $"[{prefix}] {text}";
+            SendNotification(notiText, duration, color);
+        }
+
         public static void SendNotification(string text, float duration, Color? bar)
         {
             if (Settings.disableNotifications || string.IsNullOrEmpty(text))
@@ -384,31 +390,14 @@ namespace Arrakis.Notifications
 
         private const int MaxLineChars = 40;
 
+
         public void UpdateDisplay()
         {
-            string body = Wrap(RemoveLeadingTag(Text), MaxLineChars);
+            string body = Wrap(Text, MaxLineChars);
             string hex = ColorUtility.ToHtmlStringRGB(Bar ?? NotificationManager.DefaultBarColor);
             body = $"<color=#{hex}>|</color> {body}";
             DisplayText = Count > 1 ? $"{body} <color=grey>x{Count}</color>" : body;
             LineCount = body.Split('\n').Length;
-        }
-
-        private static string RemoveLeadingTag(string text)
-        {
-            if (!StripTags(text).TrimStart().StartsWith("["))
-                return text;
-            int close = text.IndexOf(']');
-            if (close < 0)
-                return text;
-            int after = close + 1;
-            while (after < text.Length && text[after] == '<')
-            {
-                int end = text.IndexOf('>', after);
-                if (end < 0)
-                    break;
-                after = end + 1;
-            }
-            return text.Substring(after).TrimStart();
         }
 
         private static string Wrap(string text, int maxChars)
