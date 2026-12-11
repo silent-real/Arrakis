@@ -354,8 +354,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Spoof Platform", enableMethod =() => Safety.SpoofPlatform(true), disableMethod =() => Safety.SpoofPlatform(false), isTogglable = true, toolTip = "Spoofs your platform to mod checkers." },
                 new() { buttonText = "Spoof Support Page", method =() => Safety.SpoofSupportPage(), isTogglable = true, toolTip = "Spoofs the support page on the computer." },
                 new() { buttonText = "Board Spoof", method =() => Safety.BoardSpoof(), toolTip = "Spoofs your name and color every 30 secounds." },
-                new() { buttonText = "Spoof Fps", enableMethod =() => Arrakis.Patches.Patchers.GTPlayerStatsP.SpoofFPS = true, disableMethod =() => Arrakis.Patches.Patchers.GTPlayerStatsP.SpoofFPS = false, isTogglable = true, toolTip = "Spoofs your fps to mod checkers."},
-                new() { buttonText = "Spoof Ping", enableMethod =() => Arrakis.Patches.Patchers.GTPlayerStatsP.SpoofPing = true, disableMethod =() => Arrakis.Patches.Patchers.GTPlayerStatsP.SpoofPing = false, isTogglable = true, toolTip = "Spoofs your ping to mod checkers."},
+                new() { buttonText = "Spoof Fps", enableMethod =() => GTPlayerStatsP.SpoofFPS = true, disableMethod =() => GTPlayerStatsP.SpoofFPS = false, isTogglable = true, toolTip = "Spoofs your fps to mod checkers."},
+                new() { buttonText = "Spoof Ping", enableMethod =() => GTPlayerStatsP.SpoofPing = true, disableMethod =() => GTPlayerStatsP.SpoofPing = false, isTogglable = true, toolTip = "Spoofs your ping to mod checkers."},
 
                 new() { buttonText = "Show AntiCheat Reports <color=grey>[<color=cyan>OTHERS</color>]</color>", enableMethod =() => showanticheatreports = true, disableMethod =() => showanticheatreports = false, toolTip = "Logs everyone elses anti cheat reports in your console." },
                 new() { buttonText = "Show AntiCheat Reports <color=grey>[<color=cyan>SELF</color>]</color>", enableMethod =() => showanticheatreportself = true, disableMethod =() => showanticheatreportself = false, toolTip = "Logs your own anti cheat reports in your console." },
