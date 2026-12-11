@@ -888,29 +888,35 @@ namespace Arrakis.Mods
 
 
         // **credits it Colossus**
-        private static Material mat = new Material(EspShader);
         public static (GameObject, TextMeshProUGUI) CreateTextGUI(string text, string name, TextAlignmentOptions alignment, Vector3 loctrans)
         {
             GameObject HUDObj = new GameObject(name);
             Canvas canvas = HUDObj.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.worldCamera = Camera.main;
-            HUDObj.AddComponent<CanvasScaler>().dynamicPixelsPerUnit = 20f;
+            canvas.sortingOrder = 1000;
+            HUDObj.AddComponent<CanvasScaler>();
             HUDObj.AddComponent<GraphicRaycaster>();
             RectTransform rectTransform = HUDObj.GetComponent<RectTransform>();
             rectTransform.sizeDelta = new Vector2(5, 5);
             HUDObj.transform.localScale = new Vector3(0.65f, 0.65f, 0.65f);
-            GameObject menuTextObj = new GameObject();
-            menuTextObj.transform.SetParent(HUDObj.transform);
+            GameObject menuTextObj = new GameObject("MenuText");
+            menuTextObj.transform.SetParent(HUDObj.transform, false);
             TextMeshProUGUI MenuText = menuTextObj.AddComponent<TextMeshProUGUI>();
             MenuText.text = text;
             MenuText.fontSize = 10;
-            MenuText.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Arial SDF");
+            MenuText.alignment = alignment;
             MenuText.rectTransform.sizeDelta = new Vector2(260, 180);
             MenuText.rectTransform.localScale = new Vector3(0.01f, 0.01f, 1f);
             MenuText.rectTransform.localPosition = loctrans;
-            MenuText.material = mat;
-            MenuText.alignment = alignment;
+            MenuText.font = Resources.Load<TMP_FontAsset>("Fonts & Materials/Arial SDF");
+            if (MenuText.fontSharedMaterial != null)
+            {
+                Material mat = new Material(MenuText.fontSharedMaterial);
+                mat.SetInt("unity_GUIZTestMode", (int)UnityEngine.Rendering.CompareFunction.Always);
+                mat.renderQueue = 4000;
+                MenuText.fontMaterial = mat;
+            }
             HUDObj.transform.SetParent(Camera.main.transform);
             HUDObj.transform.position = Camera.main.transform.position;
             HUDObj.transform.rotation = Camera.main.transform.rotation;
@@ -921,13 +927,16 @@ namespace Arrakis.Mods
         private static TextMeshProUGUI ProximityAlertHubText;
         public static void ProximityAlert() // Took idea from ColossalCheatMenuV2 (colossal.lol) -nova
         {
-            (ProximityAlertHub, ProximityAlertHubText) = CreateTextGUI("", "ProximityAlertHub", TextAlignmentOptions.Bottom, new Vector3(0f, 0f, 2f));
+            if (ProximityAlertHub == null)
+            {
+                (ProximityAlertHub, ProximityAlertHubText) = CreateTextGUI("", "ProximityAlertHub", TextAlignmentOptions.Bottom, new Vector3(0f, 0f, 2f));
+            }
 
             float closestDistance = float.MaxValue;
             string distanceText = "";
             foreach (VRRig rig in VRRigCache.ActiveRigs)
             {
-                if (rig.IsTagged())
+                if (!rig.IsLocal() && rig.IsTagged())
                 {
                     float distance = Vector3.Distance(Camera.main.transform.position, rig.transform.position);
                     if (distance < closestDistance)
