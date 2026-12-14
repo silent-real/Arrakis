@@ -1430,9 +1430,44 @@ namespace Arrakis.Mods
             return material;
         }
 
-        public static Color trailColor1 = Color.white; // Add setting for this later -nova
-        public static Color trailColor2 = Color.orange; // Add setting for this later -nova
-        public static Color trailColor3 = new Color(1f, 0.3f, 0f); // Add setting for this later -nova
+        public static Color trailColor1 = Color.white;
+        public static Color trailColor2 = Color.orange;
+        public static Color trailColor3 = new Color(1f, 0.3f, 0f);
+        public static bool trailFollowTheme = false;
+        private static Color lastTrailThemeColor;
+
+        private static Gradient BuildTrailGradient(Color c1, Color c2, Color c3) => new Gradient
+        {
+            colorKeys = new[]
+            {
+                new GradientColorKey(c1, 0f),
+                new GradientColorKey(c2, 0.5f),
+                new GradientColorKey(c3, 1f)
+            },
+            alphaKeys = new[]
+            {
+                new GradientAlphaKey(1f, 0f),
+                new GradientAlphaKey(0.5f, 0.5f),
+                new GradientAlphaKey(0f, 1f)
+            }
+        };
+
+        public static void ApplyHandTrailColors()
+        {
+            Color c1 = trailColor1, c2 = trailColor2, c3 = trailColor3;
+            if (trailFollowTheme)
+            {
+                Color t = backgroundColor.GetCurrentColor();
+                c1 = Color.Lerp(t, Color.white, 0.5f);
+                c2 = t;
+                c3 = t * 0.5f;
+                lastTrailThemeColor = t;
+            }
+            Gradient g = BuildTrailGradient(c1, c2, c3);
+            if (leftTrail != null) leftTrail.colorGradient = g;
+            if (rightTrail != null) rightTrail.colorGradient = g;
+        }
+
         private static TrailRenderer CreateHandTrail(Transform parent)
         {
             GameObject trailObject = new GameObject("Arrakis_HandTrail");
@@ -1443,28 +1478,16 @@ namespace Arrakis.Mods
             trail.startWidth = 0.05f;
             trail.endWidth = 0f;
             trail.minVertexDistance = 0.01f;
-            Gradient gradient = new Gradient
-            {
-                colorKeys = new[]
-                {
-                    new GradientColorKey(trailColor1, 0f),
-                    new GradientColorKey(trailColor2, 0.5f),
-                    new GradientColorKey(trailColor3, 1f)
-                },
-                alphaKeys = new[]
-                {
-                    new GradientAlphaKey(1f, 0f),
-                    new GradientAlphaKey(0.5f, 0.5f),
-                    new GradientAlphaKey(0f, 1f)
-                }
-            };
-            trail.colorGradient = gradient;
+            trail.colorGradient = BuildTrailGradient(trailColor1, trailColor2, trailColor3);
             ((Renderer)trail).material = CreateTransparentMaterial(Color.white);
             trail.emitting = false;
             return trail;
         }
+
         public static void HandTrails()
         {
+            if (trailFollowTheme && backgroundColor.GetCurrentColor() != lastTrailThemeColor)
+                ApplyHandTrailColors();
             Transform leftHand = GorillaTagger.Instance.leftHandTransform;
             Transform rightHand = GorillaTagger.Instance.rightHandTransform;
             float frameTime = Mathf.Max(Time.deltaTime, 0.0001f);

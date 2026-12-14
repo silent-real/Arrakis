@@ -1834,6 +1834,37 @@ namespace Arrakis
             GetIndex("Change Spoofed Ping").overlapText = $"Change Spoofed Ping <color=grey>[<color=cyan>{names[currentPing]}</color>]</color>";
         }
 
+        private static int handTrailColorIndex = 0;
+        private static readonly string[] handTrailColorNames =
+        {
+            "Fire", "Ice", "Toxic", "Galaxy", "Blood", "Gold", "Mono", "Menu Theme"
+        };
+        private static readonly Color[][] handTrailPresets =
+        {
+            new[] { Color.white, Color.orange, new Color(1f, 0.3f, 0f) }, // Fire
+            new[] { Color.white, Color.cyan, new Color(0f, 0.4f, 1f) }, // Ice
+            new[] { new Color(0.8f, 1f, 0.3f), Color.green, new Color(0f, 0.4f, 0f) }, // Toxic
+            new[] { Color.white, new Color(0.7f, 0.3f, 1f), new Color(0.2f, 0f, 0.5f) }, // Galaxy
+            new[] { new Color(1f, 0.4f, 0.4f), Color.red, new Color(0.3f, 0f, 0f) }, // Blood
+            new[] { Color.white, Color.yellow, new Color(0.8f, 0.5f, 0f) }, // Gold
+            new[] { Color.white, Color.grey, Color.black }, // Mono
+        };
+        public static void ChangeHandTrailColor(bool increment = true)
+        {
+            int count = handTrailColorNames.Length;
+            handTrailColorIndex = increment ? (handTrailColorIndex + 1) % count : (handTrailColorIndex - 1 + count) % count;
+            Visual.trailFollowTheme = handTrailColorIndex == count - 1;
+            if (!Visual.trailFollowTheme)
+            {
+                Color[] p = handTrailPresets[handTrailColorIndex];
+                Visual.trailColor1 = p[0];
+                Visual.trailColor2 = p[1];
+                Visual.trailColor3 = p[2];
+            }
+            Visual.ApplyHandTrailColors();
+            GetIndex("Change Hand Trail Color").overlapText = $"Change Hand Trail Color <color=grey>[<color=cyan>{handTrailColorNames[handTrailColorIndex]}</color>]</color>";
+        }
+
         public class SavedSettings
         {
             public int clicksound { get; set; }
@@ -1849,6 +1880,7 @@ namespace Arrakis
             public int currentGunPointerSizeIndex { get; set; }
             public int currentGunLineWidthSizeIndex { get; set; }
             public int AntiReportIndexRange { get; set; }
+            public int handTrailColorIndex { get; set; }
             public List<string> enabledMods { get; set; } = new List<string>();
             public List<string> favorites { get; set; } = new List<string>();
             public List<string> quickactions { get; set; } = new List<string>();
@@ -1926,6 +1958,9 @@ namespace Arrakis
 
                 AntiReportIndexRange = settings.AntiReportIndexRange - 1;
                 ChangeAntiReportRange();
+
+                handTrailColorIndex = settings.handTrailColorIndex - 1;
+                ChangeHandTrailColor();
 
                 HashSet<string> enabled = settings.enabledMods.ToHashSet();
                 foreach (ButtonInfo button in Buttons.buttons.SelectMany(x => x))
