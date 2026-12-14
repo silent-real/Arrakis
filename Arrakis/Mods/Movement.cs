@@ -998,5 +998,13 @@ namespace Arrakis.Mods
                 GorillaTagger.Instance.rigidbody.linearVelocity += (pos - last).normalized * 10f;
             lastHandPos[hand] = pos;
         }
+
+        public static void BunnyHop()
+        {
+            Physics.Raycast(GorillaTagger.Instance.bodyCollider.transform.position - new Vector3(0f, 0.2f, 0f), Vector3.down, out var Ray, 512f, GTPlayer.Instance.locomotionEnabledLayers);
+            if (Ray.distance < 0.15f)
+                GorillaTagger.Instance.rigidbody.linearVelocity =
+                    new Vector3(GorillaTagger.Instance.rigidbody.linearVelocity.x, GTPlayer.Instance.jumpMultiplier * 3.1212f, GorillaTagger.Instance.rigidbody.linearVelocity.z);
+        }
     }
 }
