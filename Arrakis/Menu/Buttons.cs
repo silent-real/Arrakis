@@ -423,6 +423,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Zero Gravity", method =() => Movement.ZeroGravity(), isTogglable = true, toolTip = "Gives you zero gravity." },
                 new() { buttonText = "High Gravity", method =() => Movement.HighGravity(), isTogglable = true, toolTip = "Gives you high gravity." },
 
+                new() { buttonText = "Long Jump Helper <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.LongJumpHelper(), isTogglable = true, toolTip = "Helps you with long jumps." },
+
                 new() { buttonText = "Punch Mod", method =() => Movement.PunchMod(), isTogglable = true, toolTip = "Lets people punch you." },
             },
 

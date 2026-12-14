@@ -956,6 +956,15 @@ namespace Arrakis.Mods
             GorillaTagger.Instance.rigidbody.AddForce(Vector3.down * 7.66f, ForceMode.Acceleration);
 
 
+        public static void LongJumpHelper()
+        {
+            if (InputManager.GetInput(InputManager.InputType.Primary, InputManager.Hand.Right))
+            {
+                GTPlayer.Instance.bodyCollider.attachedRigidbody.AddForce(Vector3.up * 3.6f, ForceMode.Acceleration);
+            }
+        }
+
+
         private static readonly Dictionary<Transform, Vector3> lastHandPos = new();
         public static void PunchMod()
         {
