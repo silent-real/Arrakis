@@ -20,6 +20,7 @@
 
 using Arrakis.Classes;
 using Arrakis.Classes.Menu;
+using Arrakis.Extensions;
 using Arrakis.Managers;
 using Arrakis.Menu;
 using Arrakis.Mods;
@@ -202,7 +203,7 @@ namespace Arrakis
                 new ButtonInfo { buttonText = "Report plr", overlapText = $"Report {plrName}", method =() => Important.ReportPlayer(rig), isTogglable = false, toolTip = "Reports the person for cheating." },
                 new ButtonInfo { buttonText = "plr name", overlapText = $"Name: {plrName}", label = true },
                 new ButtonInfo { buttonText = "plr id", overlapText = $"UserID: {plr.UserId}", label = true },
-                new ButtonInfo { buttonText = "plr fps", overlapText = $"FPS: {rig.fps}", label = true },
+                new ButtonInfo { buttonText = "plr platform", overlapText = $"Platform: {rig.GetPlatform()}", label = true },
             };
             if (Admin.Admins.ContainsKey(PhotonNetwork.LocalPlayer.UserId))
             {
