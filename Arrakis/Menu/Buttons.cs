@@ -494,6 +494,7 @@ namespace Arrakis.Menu
                 new() { buttonText = "Fps Name Tags", method =() => Visual.FpsNameTags(), disableMethod =() => Visual.DisableFpsNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows they're fps." },
                 new() { buttonText = "Tagged Name Tags", method =() => Visual.TaggedNameTags(), disableMethod =() => Visual.DisableTaggedNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows if they're tagged." },
                 new() { buttonText = "Distance Name Tags", method =() => Visual.DistanceNameTags(), disableMethod =() => Visual.DisableDistanceNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows there distance." },
+                new() { buttonText = "Creation Date Name Tags", method =() => Visual.CreationDateNameTags(), disableMethod =() => Visual.DisableCreationDateNameTags(), isTogglable = true, toolTip = "Gives everyone a nametag that shows there creation date." },
 
                 new() { buttonText = "Proximity Alert", method =() => Visual.ProximityAlert(), disableMethod =() => Visual.DisableProximityAlert(), isTogglable = true, toolTip = "Shows you how far or close the tagged monkeys are." },
 

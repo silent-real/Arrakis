@@ -18,10 +18,13 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using System;
-using System.Linq;
 using GorillaGameModes;
 using Photon.Pun;
+using PlayFab;
+using PlayFab.ClientModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Arrakis.Extensions
@@ -117,5 +120,62 @@ namespace Arrakis.Extensions
             Vector3.Distance(point, to);
         public static float Distance(this VRRig rig) =>
             rig.Distance(GorillaTagger.Instance.bodyCollider.transform.position);
+
+        public static string CreationDate(this VRRig rig) =>
+            GetCreationDate(rig.Creator.UserId);
+
+        public static readonly Dictionary<string, float> waitingForCreationDate = new Dictionary<string, float>();
+        public static readonly Dictionary<string, string> creationDateCache = new Dictionary<string, string>();
+        public static string GetCreationDate(string input, Action<string> onTranslated = null, string format = "MMMM dd, yyyy h:mm tt")
+        {
+            if (creationDateCache.TryGetValue(input, out string date))
+                return date;
+            if (!waitingForCreationDate.ContainsKey(input))
+            {
+                waitingForCreationDate[input] = Time.time + 10f;
+                GetCreationCoroutine(input, onTranslated, format);
+            }
+            else
+            {
+                if (!(Time.time > waitingForCreationDate[input])) return "Loading...";
+                waitingForCreationDate[input] = Time.time + 10f;
+                GetCreationCoroutine(input, onTranslated, format);
+            }
+            return "Loading...";
+        }
+
+        public static void GetCreationCoroutine(string userId, Action<string> onTranslated = null, string format = "MMMM dd, yyyy h:mm tt")
+        {
+            if (creationDateCache.TryGetValue(userId, out string date))
+            {
+                onTranslated?.Invoke(date);
+                return;
+            }
+            PlayFabClientAPI.GetPlayerProfile(new GetPlayerProfileRequest
+            {
+                PlayFabId = userId,
+                ProfileConstraints = new PlayerProfileViewConstraints
+                {
+                    ShowCreated = true
+                }
+            },
+            result =>
+            {
+                if (result.PlayerProfile?.Created == null)
+                {
+                    creationDateCache[userId] = "Unavailable";
+                    onTranslated?.Invoke("Unavailable");
+                    return;
+                }
+                string creationDate = result.PlayerProfile.Created.Value.ToString(format);
+                creationDateCache[userId] = creationDate;
+                onTranslated?.Invoke(creationDate);
+            },
+            error =>
+            {
+                creationDateCache[userId] = "Error";
+                onTranslated?.Invoke("Error");
+            });
+        }
     }
 }

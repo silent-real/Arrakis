@@ -44,8 +44,8 @@ namespace Arrakis.Mods
     {
         public static Shader EspText =>
             EspShader;
-        private enum TagKind { Name = 0, Id = 1, Platform = 2, Fps = 3, Tagged = 4, Distance = 5 }
-        private const float TagBaseHeight = 1f;
+        private enum TagKind { Name = 0, Id = 1, Platform = 2, Fps = 3, Tagged = 4, Distance = 5, CreationDate = 6 }
+        private const float TagBaseHeight = 1.2f;
         private const float TagStep = 0.1f;
 
         private static readonly Dictionary<VRRig, SortedDictionary<TagKind, TextMeshPro>> tagStack = new Dictionary<VRRig, SortedDictionary<TagKind, TextMeshPro>>();
@@ -811,6 +811,42 @@ namespace Arrakis.Mods
             foreach (var pair in DistancenametagPool)
                 RemoveTag(pair.Key, TagKind.Distance);
             DistancenametagPool.Clear();
+        }
+
+        private static Dictionary<VRRig, TextMeshPro> CreationdateNameTags = new Dictionary<VRRig, TextMeshPro>();
+        public static void CreationDateNameTags()
+        {
+            if (!NetworkSystem.Instance.InRoom) return;
+            foreach (var rig in CreationdateNameTags.Keys.Where(r => r == null || !VRRigCache.ActiveRigs.Contains(r)).ToList())
+            {
+                RemoveTag(rig, TagKind.CreationDate);
+                CreationdateNameTags.Remove(rig);
+            }
+            var gm = GorillaGameManager.instance;
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig == null || rig.IsLocal()) continue;
+                if (!CreationdateNameTags.TryGetValue(rig, out var tag) || tag == null)
+                {
+                    tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
+                        TextAlignmentOptions.Center, "Not Tagged",
+                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                    CreationdateNameTags[rig] = tag;
+                }
+                tag.text = rig.CreationDate();
+                Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
+                SetTag(rig, TagKind.CreationDate, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                Vector3 dir = tag.transform.position - cam.transform.position;
+                tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
+            }
+        }
+        public static void DisableCreationDateNameTags()
+        {
+            foreach (var pair in CreationdateNameTags)
+                RemoveTag(pair.Key, TagKind.CreationDate);
+            CreationdateNameTags.Clear();
         }
 
         private static TextMeshPro CreateText(Transform parent, TextAlignmentOptions alignment, string text, Color color, float scale)
@@ -1827,6 +1863,7 @@ namespace Arrakis.Mods
                 DisableFpsNameTags();
                 DisableTaggedNameTags();
                 DisableDistanceNameTags();
+                DisableCreationDateNameTags();
                 DisableRing();
                 DisableHalo();
                 DisableWireframeESP();
@@ -1857,6 +1894,7 @@ namespace Arrakis.Mods
                 RemoveTag(rig, TagKind.Fps); FpsnametagPool.Remove(rig);
                 RemoveTag(rig, TagKind.Tagged); TaggednametagPool.Remove(rig);
                 RemoveTag(rig, TagKind.Distance); DistancenametagPool.Remove(rig);
+                RemoveTag(rig, TagKind.CreationDate); CreationdateNameTags.Remove(rig);
                 tagStack.Remove(rig);
                 if (ringPool.TryGetValue(rig, out var r) && r.obj != null) Object.Destroy(r.obj);
                 ringPool.Remove(rig);
