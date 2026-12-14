@@ -568,11 +568,11 @@ namespace Arrakis.Mods
             st.edges = null;
         }
 
-        private static EdgeEspState CreateEdgeState(int count)
+        private static EdgeEspState CreateEdgeState(int count, string name)
         {
             var st = new EdgeEspState
             {
-                root = new GameObject("Arrakis_3DBoxESP"),
+                root = new GameObject(name),
                 edges = new Transform[count],
                 mat = new Material(EspText)
             };
@@ -625,7 +625,7 @@ namespace Arrakis.Mods
                 if (!box3DPool.TryGetValue(rig, out var st) || st.root == null)
                 {
                     DestroyEdgeState(st);
-                    st = CreateEdgeState(12);
+                    st = CreateEdgeState(12, "Arrakis_3DBoxESP");
                     box3DPool[rig] = st;
                 }
                 Vector3 c = rig.transform.position + EspBoxOffset;
@@ -646,54 +646,64 @@ namespace Arrakis.Mods
             box3DPool.Clear();
         }
 
-        private sealed class HollowState { public GameObject obj; public TextMesh text; }
-        private static readonly Dictionary<VRRig, HollowState> hollowBoxPool = new Dictionary<VRRig, HollowState>();
+        private static readonly Dictionary<VRRig, EdgeEspState> hollowBoxPool = new Dictionary<VRRig, EdgeEspState>();
+        private static readonly List<VRRig> hollowStale = new List<VRRig>();
+        private static readonly Vector3[] corners2D = new Vector3[4];
 
         public static void HollowBoxESP()
         {
             if (!NetworkSystem.Instance.InRoom) { DisableHollowBoxESP(); return; }
             Camera cam = Camera.main;
             if (cam == null) return;
-            List<VRRig> remove = null;
+
+            hollowStale.Clear();
             foreach (var pair in hollowBoxPool)
-            {
                 if (pair.Key == null || !VRRigCache.ActiveRigs.Contains(pair.Key))
-                {
-                    remove ??= new List<VRRig>();
-                    remove.Add(pair.Key);
-                    if (pair.Value.obj != null) Object.Destroy(pair.Value.obj);
-                }
+                    hollowStale.Add(pair.Key);
+            foreach (var r in hollowStale)
+            {
+                DestroyEdgeState(hollowBoxPool[r]);
+                hollowBoxPool.Remove(r);
             }
-            if (remove != null) foreach (var r in remove) hollowBoxPool.Remove(r);
-            Quaternion camRot = cam.transform.rotation;
+
+            Transform camT = cam.transform;
+            Vector3 camPos = camT.position;
+            Vector3 right = camT.right;
+            Vector3 up = camT.up;
+
             foreach (VRRig rig in VRRigCache.ActiveRigs)
             {
                 if (rig == null || rig.IsLocal()) continue;
-                if (!hollowBoxPool.TryGetValue(rig, out var st) || st.obj == null)
+                if (!hollowBoxPool.TryGetValue(rig, out var st) || st.root == null)
                 {
-                    var obj = new GameObject("HollowBoxESP");
-                    var tm = obj.AddComponent<TextMesh>();
-                    tm.alignment = TextAlignment.Center;
-                    tm.anchor = TextAnchor.MiddleCenter;
-                    tm.text = "□";
-                    tm.fontSize = 300;
-                    tm.characterSize = 0.05f;
-                    st = new HollowState { obj = obj, text = tm };
+                    DestroyEdgeState(st);
+                    st = CreateEdgeState(4, "Arrakis_HollowBoxESP");
                     hollowBoxPool[rig] = st;
                 }
-                st.obj.transform.localScale = Vector3.one * rig.scaleFactor;
+
+                float s = rig.scaleFactor;
+                float hw = EspBoxSize.x * 0.5f * s;
+                float hh = EspBoxSize.y * 0.5f * s;
+                Vector3 c = rig.transform.position + EspBoxOffset * s;
+                float w = EspWidth(camPos, c);
+
+                corners2D[0] = c - right * hw + up * hh; // top left
+                corners2D[1] = c + right * hw + up * hh; // top right
+                corners2D[2] = c + right * hw - up * hh; // bottom right
+                corners2D[3] = c - right * hw - up * hh; // bottom left
+                for (int i = 0; i < 4; i++)
+                    PlaceEdge(st.edges[i], corners2D[i], corners2D[(i + 1) % 4], w);
+
                 Color color = followmenutheme ? backgroundColor.GetCurrentColor() : rig.IsTagged() ? Color.red : rig.playerColor;
                 color.a = 0.7f;
-                st.text.color = color;
-                st.obj.transform.position = rig.transform.position;
-                st.obj.transform.LookAt(st.obj.transform.position + camRot * Vector3.forward, camRot * Vector3.up);
+                st.mat.color = color;
             }
         }
 
         public static void DisableHollowBoxESP()
         {
             foreach (var st in hollowBoxPool.Values)
-                if (st.obj != null) Object.Destroy(st.obj);
+                DestroyEdgeState(st);
             hollowBoxPool.Clear();
         }
 
@@ -1995,7 +2005,7 @@ namespace Arrakis.Mods
                 selfBoneEspPool.Remove(rig);
                 if (boxEspPool.TryGetValue(rig, out var b) && b.obj != null) Object.Destroy(b.obj);
                 boxEspPool.Remove(rig);
-                if (hollowBoxPool.TryGetValue(rig, out var hb) && hb.obj != null) Object.Destroy(hb.obj);
+                if (hollowBoxPool.TryGetValue(rig, out var hb)) DestroyEdgeState(hb);
                 hollowBoxPool.Remove(rig);
                 if (box3DPool.TryGetValue(rig, out var b3)) DestroyEdgeState(b3);
                 box3DPool.Remove(rig);
