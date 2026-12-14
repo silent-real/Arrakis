@@ -18,6 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+using Arrakis.Extensions;
 using Arrakis.Managers;
 using Arrakis.Notifications;
 using GorillaNetworking;
@@ -351,6 +352,104 @@ namespace Arrakis.Mods
                     }
                 }
                 catch { }
+            }
+        }
+
+        public static void MuteGun()
+        {
+            if (GetGunInput(false))
+            {
+                var GunData = RenderGun();
+                GameObject NewPointer = GunData.NewPointer;
+                RaycastHit Ray = GunData.Ray;
+                if (GetGunInput(true))
+                {
+                    VRRig rig = Ray.collider.GetComponentInParent<VRRig>();
+                    if (rig != null && rig != VRRig.LocalRig)
+                    {
+                        foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                        {
+                            if (line.linePlayer == rig.Creator)
+                            {
+                                if (!line.muteButton.isOn)
+                                {
+                                    line.muteButton.isOn = true;
+                                    line.PressButton(line.muteButton.isOn, GorillaPlayerLineButton.ButtonType.Mute);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        public static void MuteAll()
+        {
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig != null && rig != VRRig.LocalRig)
+                {
+                    foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                    {
+                        if (line.linePlayer == rig.Creator)
+                        {
+                            if (!line.muteButton.isOn)
+                            {
+                                line.muteButton.isOn = true;
+                                line.PressButton(line.muteButton.isOn, GorillaPlayerLineButton.ButtonType.Mute);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        public static void UnMuteAll()
+        {
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig != null && rig != VRRig.LocalRig)
+                {
+                    foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                    {
+                        if (line.linePlayer == rig.Creator)
+                        {
+                            if (line.muteButton.isOn)
+                            {
+                                line.muteButton.isOn = false;
+                                line.PressButton(line.muteButton.isOn, GorillaPlayerLineButton.ButtonType.Mute);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        public static void UnMuteGun()
+        {
+            if (GetGunInput(false))
+            {
+                var GunData = RenderGun();
+                GameObject NewPointer = GunData.NewPointer;
+                RaycastHit Ray = GunData.Ray;
+                if (GetGunInput(true))
+                {
+                    VRRig rig = Ray.collider.GetComponentInParent<VRRig>();
+                    if (rig != null && rig != VRRig.LocalRig)
+                    {
+                        foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                        {
+                            if (line.linePlayer == rig.Creator)
+                            {
+                                if (line.muteButton.isOn)
+                                {
+                                    line.muteButton.isOn = false;
+                                    line.PressButton(line.muteButton.isOn, GorillaPlayerLineButton.ButtonType.Mute);
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
