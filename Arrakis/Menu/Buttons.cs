@@ -171,7 +171,7 @@ namespace Arrakis.Menu
 
                 new() { buttonText = "NameTags Follow Head", enableMethod =() => followheadmesh = true, disableMethod =() => followheadmesh = false, isTogglable = true, toolTip = "Makes the nametags follow the players head instead of there body.", ShowInArraylist = false, DontPanic = true },
                 new() { buttonText = "Follow Menu Theme", enableMethod =() => followmenutheme = true, disableMethod =() => followmenutheme = false, isTogglable = true, toolTip = "Makes every visual mod follow the menu theme.", ShowInArraylist = false, DontPanic = true },
-                new() { buttonText = "Change Hand Trail Color", enableMethod =() => ChangeHandTrailColor(), method =() => ChangeHandTrailColor(), disableMethod =() => ChangeHandTrailColor(false), isTogglable = false, toolTip = "Changes the color of the hand trails.", ShowInArraylist = false, DontPanic = true },
+                new() { buttonText = "Change Hand Trail Color", isIncremental = true, enableMethod =() => ChangeHandTrailColor(), method =() => ChangeHandTrailColor(), disableMethod =() => ChangeHandTrailColor(false), isTogglable = false, toolTip = "Changes the color of the hand trails.", ShowInArraylist = false, DontPanic = true },
             },
 
             new ButtonInfo[] { // Advantage Settings
