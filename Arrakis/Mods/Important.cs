@@ -355,6 +355,21 @@ namespace Arrakis.Mods
             }
         }
 
+        public static void MutePlayer(VRRig rig, bool mute)
+        {
+            if (rig != null && rig != VRRig.LocalRig)
+            {
+                foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                {
+                    if (line.linePlayer == rig.Creator)
+                    {
+                        line.muteButton.isOn = mute;
+                        line.PressButton(line.muteButton.isOn, GorillaPlayerLineButton.ButtonType.Mute);
+                    }
+                }
+            }
+        }
+
         public static void MuteGun()
         {
             if (GetGunInput(false))
