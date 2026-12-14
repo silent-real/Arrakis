@@ -449,7 +449,7 @@ namespace Arrakis.Mods
                 }
                 selfBoneEspPool[local] = lines;
             }
-            Color boneColor = followmenutheme ? backgroundColor.GetCurrentColor() : local.playerColor;
+            Color boneColor = GetEspColor(local);
             boneColor.a = 0.7f;
             LineRenderer l0 = lines[0];
             l0.startColor = boneColor;
@@ -514,11 +514,11 @@ namespace Arrakis.Mods
                 if (rig == null || rig.IsLocal()) continue;
                 if (!boxEspPool.TryGetValue(rig, out var st) || st.obj == null)
                 {
-                    var obj = CreateObject(rig.transform, PrimitiveType.Cube, new Vector3(0.5f, 0.5f, 0.1f), followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, EspText);
+                    var obj = CreateObject(rig.transform, PrimitiveType.Cube, new Vector3(0.5f, 0.5f, 0.1f), GetEspColor(rig), EspText);
                     st = new BoxState { obj = obj, renderer = obj.GetComponent<Renderer>() };
                     boxEspPool[rig] = st;
                 }
-                Color color = followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor;
+                Color color = GetEspColor(rig);
                 color.a = 0.4f;
                 st.renderer.material.color = color;
                 float sqrDist = (camPos - rig.transform.position).sqrMagnitude;
@@ -556,7 +556,7 @@ namespace Arrakis.Mods
         private static readonly List<VRRig> box3DStale = new List<VRRig>();
 
         private static Color GetEspColor(VRRig rig) =>
-            followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor;
+            followmenutheme ? backgroundColor.GetCurrentColor() : rig.IsTagged() ? new Color(0.6f, 0f, 0f) : rig.playerColor;
 
         private static void DestroyEdgeState(EdgeEspState st)
         {
@@ -725,12 +725,12 @@ namespace Arrakis.Mods
                 if (!nameTagPool.TryGetValue(rig, out var tag) || tag == null)
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform, TextAlignmentOptions.Center, nick,
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     nameTagPool[rig] = tag;
                 }
                 if (tag.text != nick) tag.text = nick;
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Name, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Name, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -761,11 +761,11 @@ namespace Arrakis.Mods
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
                         TextAlignmentOptions.Center, rig.Creator.UserId,
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     IDnameTagPool[rig] = tag;
                 }
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Id, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Id, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -801,11 +801,11 @@ namespace Arrakis.Mods
                     }
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
                         TextAlignmentOptions.Center, platform,
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     PlatformnameTagPool[rig] = tag;
                 }
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Platform, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Platform, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -834,7 +834,7 @@ namespace Arrakis.Mods
                 if (!FpsnametagPool.TryGetValue(rig, out var tag) || tag == null)
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
-                        TextAlignmentOptions.Center, "", followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        TextAlignmentOptions.Center, "", GetEspColor(rig), 0.7f);
                     FpsnametagPool[rig] = tag;
                 }
                 int fps = rig.fps;
@@ -843,7 +843,7 @@ namespace Arrakis.Mods
                 else if (fps > 30) tag.text = $"<color=yellow>{fps}</color>";
                 else tag.text = $"<color=red>{fps}</color>";
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Fps, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Fps, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -876,13 +876,13 @@ namespace Arrakis.Mods
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
                         TextAlignmentOptions.Center, "Not Tagged",
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     TaggednametagPool[rig] = tag;
                 }
                 string wanted = casual ? "Not Tagged" : (rig.IsTagged() ? "Tagged" : "Not Tagged");
                 if (tag.text != wanted) tag.text = wanted;
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Tagged, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Tagged, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -913,13 +913,13 @@ namespace Arrakis.Mods
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
                         TextAlignmentOptions.Center, "Not Tagged",
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     DistancenametagPool[rig] = tag;
                 }
                 float distance = Vector3.Distance(Camera.main.transform.position, rig.transform.position);
                 tag.text = $"{distance:F1}m";
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.Distance, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.Distance, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -950,12 +950,12 @@ namespace Arrakis.Mods
                 {
                     tag = CreateText(followheadmesh ? rig.headMesh.transform : rig.transform,
                         TextAlignmentOptions.Center, "Not Tagged",
-                        followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor, 0.7f);
+                        GetEspColor(rig), 0.7f);
                     CreationdateNameTags[rig] = tag;
                 }
                 tag.text = rig.CreationDate();
                 Transform parent = followheadmesh ? rig.headMesh.transform : rig.transform;
-                SetTag(rig, TagKind.CreationDate, tag, parent, followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor);
+                SetTag(rig, TagKind.CreationDate, tag, parent, GetEspColor(rig));
                 Vector3 dir = tag.transform.position - cam.transform.position;
                 tag.transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
             }
@@ -1477,7 +1477,7 @@ namespace Arrakis.Mods
             {
                 rightTrail.emitting = (rightHand.position - lastRightPosition).magnitude / frameTime > EmissionSpeed;
                 lastRightPosition = rightHand.position;
-		    }
+            }
         }
         public static void DestroyHandTrails()
         {
@@ -1525,7 +1525,9 @@ namespace Arrakis.Mods
                 if (rend == null)
                     continue;
                 rend.material.shader = EspText;
-                rend.material.color = new Color(0.6f, 0.6f, 0f, 0.6f);
+                Color entColor = followmenutheme ? backgroundColor.GetCurrentColor() : new Color(0.6f, 0.6f, 0f);
+                entColor.a = 0.6f;
+                rend.material.color = entColor;
             }
         }
 
