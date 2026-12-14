@@ -1006,5 +1006,28 @@ namespace Arrakis.Mods
                 GorillaTagger.Instance.rigidbody.linearVelocity =
                     new Vector3(GorillaTagger.Instance.rigidbody.linearVelocity.x, GTPlayer.Instance.jumpMultiplier * 3.1212f, GorillaTagger.Instance.rigidbody.linearVelocity.z);
         }
+
+        public static void UpAndDown()
+        {
+            if (InputManager.GetInput(InputManager.InputType.Trigger, InputManager.Hand.Right))
+            {
+                GorillaTagger.Instance.rigidbody.linearVelocity += Vector3.up * (Time.deltaTime * 5f * 3f);
+            }
+            if (InputManager.GetInput(InputManager.InputType.Trigger, InputManager.Hand.Left))
+            {
+                GorillaTagger.Instance.rigidbody.linearVelocity += Vector3.up * (Time.deltaTime * 5f * -3f);
+            }
+        }
+        public static void LeftAndRight()
+        {
+            if (InputManager.GetInput(InputManager.InputType.Trigger, InputManager.Hand.Right))
+            {
+                GorillaTagger.Instance.rigidbody.linearVelocity += Vector3.right * (Time.deltaTime * 5f * 3f);
+            }
+            if (InputManager.GetInput(InputManager.InputType.Trigger, InputManager.Hand.Left))
+            {
+                GorillaTagger.Instance.rigidbody.linearVelocity += Vector3.right * (Time.deltaTime * 5f * -3f);
+            }
+        }
     }
 }

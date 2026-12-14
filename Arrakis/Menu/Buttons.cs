@@ -426,6 +426,9 @@ namespace Arrakis.Menu
 
                 new() { buttonText = "Long Jump Helper <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.LongJumpHelper(), isTogglable = true, toolTip = "Helps you with long jumps." },
 
+                new() { buttonText = "Up And Down", method =() => Movement.UpAndDown(), isTogglable = true, toolTip = "Lets you go up and down when using triggers." },
+                new() { buttonText = "Left And Right", method =() => Movement.LeftAndRight(), isTogglable = true, toolTip = "Lets you go left and right when using triggers." },
+
                 new() { buttonText = "Punch Mod", method =() => Movement.PunchMod(), isTogglable = true, toolTip = "Lets people punch you." },
 
                 new() { buttonText = "Bunny Hop", method =() => Movement.BunnyHop(), isTogglable = true, toolTip = "Makes you bhop." },
