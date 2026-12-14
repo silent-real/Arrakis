@@ -370,6 +370,55 @@ namespace Arrakis.Mods
             }
         }
 
+        public static void ReportPlayer(VRRig rig)
+        {
+            if (rig != null && rig != VRRig.LocalRig)
+            {
+                foreach (var line in GorillaScoreboardTotalUpdater.allScoreboardLines)
+                {
+                    if (line.linePlayer == rig.Creator)
+                    {
+                        if (!line.reportButton.isOn)
+                        {
+                            line.reportButton.isOn = true;
+                            line.PressButton(line.reportButton.isOn, GorillaPlayerLineButton.ButtonType.Report);
+                            line.PressButton(line.reportButton.isOn, GorillaPlayerLineButton.ButtonType.Cheating);
+                            GorillaPlayerScoreboardLine.ReportPlayer(rig.Creator.UserId, GorillaPlayerLineButton.ButtonType.Cheating, rig.Creator.NickName);
+                        }
+                    }
+                }
+            }
+        }
+
+        public static void ReportGun()
+        {
+            if (GetGunInput(false))
+            {
+                var GunData = RenderGun();
+                GameObject NewPointer = GunData.NewPointer;
+                RaycastHit Ray = GunData.Ray;
+                if (GetGunInput(true))
+                {
+                    VRRig rig = Ray.collider.GetComponentInParent<VRRig>();
+                    if (rig != null && rig != VRRig.LocalRig)
+                    {
+                        ReportPlayer(rig);
+                    }
+                }
+            }
+        }
+
+        public static void ReportAll()
+        {
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig != null && rig != VRRig.LocalRig)
+                {
+                    ReportPlayer(rig);
+                }
+            }
+        }
+
         public static void MuteGun()
         {
             if (GetGunInput(false))

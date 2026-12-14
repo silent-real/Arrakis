@@ -292,6 +292,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Mute All", method =() => Important.MuteAll(), isTogglable = false, toolTip = "Lets you mute everyone in the room." },
                 new() { buttonText = "Unmute Gun", method =() => Important.UnMuteGun(), isTogglable = true, toolTip = "Lets you unmute someone with a gun." },
                 new() { buttonText = "Unmute All", method =() => Important.UnMuteAll(), isTogglable = false, toolTip = "Lets you unmute everyone in the room." },
+                new() { buttonText = "Report Gun", method =() => Important.ReportGun(), isTogglable = false, toolTip = "Lets you report someone with a gun for cheating." },
+                new() { buttonText = "Report All", method =() => Important.ReportAll(), isTogglable = false, toolTip = "Lets you report everyone in the room for cheating." },
 
                 new() { buttonText = "PC Button Click", method =() => Important.ButtonClick(), isTogglable = true, toolTip = "Lets you click buttons with your mouse." },
                 new() { buttonText = "Reauthenticate", method =() => Important.Reauth(), isTogglable = false, toolTip = "Reauths you to gtag." },
