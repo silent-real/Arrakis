@@ -408,6 +408,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Kayflock <color=grey>[<color=cyan>T</color>]</color>", method =() => Movement.AutoKayflock(), isTogglable = true, toolTip = "Lets you automaticly kayflock." },
 
                 new() { buttonText = "Checkpoint", method =() => Movement.CheckPoint(), disableMethod =() => Movement.DisableCheckPoint(), isTogglable = true, toolTip = "Lets you spawn a check point and teleport back to it at anytime." },
+                new() { buttonText = "C4", method =() => Movement.C4(), disableMethod =() => Movement.DisableC4(), isTogglable = true, toolTip = "Places a C4 when you press <color=grey>[<color=cyan>G</color>]</color> and explode it with <color=grey>[<color=cyan>T</color>]</color>." },
+
                 new() { buttonText = "Piggyback Gun", method =() => Movement.PiggybackGun(), isTogglable = true, toolTip = "Lets you piggyback the person who you shoot." },
                 new() { buttonText = "Follow Player Gun", method =() => Movement.FollowPlayerGun(), isTogglable = true, toolTip = "Lets you follow the person who you shoot." },
                 new() { buttonText = "Rig Follow Player Gun", method =() => Movement.RigFollowPlayerGun(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Lets your vrrig follow the person who you shoot." },

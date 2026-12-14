@@ -612,6 +612,44 @@ namespace Arrakis.Mods
             checkpoint = null;
         }
 
+        private static GameObject C4Object;
+        public static void C4()
+        {
+            if (InputManager.GetInput(InputManager.InputType.Primary, InputManager.Hand.Right))
+            {
+                if (C4Object == null)
+                {
+                    C4Object = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                    Object.Destroy(C4Object.GetComponent<SphereCollider>());
+                    C4Object.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+                    C4Object.GetComponent<Renderer>().material.color = Color.white;
+                }
+                C4Object.transform.position = GorillaTagger.Instance.rightHandTransform.position;
+            }
+            if (C4Object != null)
+            {
+                if (InputManager.GetInput(InputManager.InputType.Trigger, InputManager.Hand.Right))
+                {
+                    Vector3 dir = GorillaTagger.Instance.bodyCollider.transform.position - C4Object.transform.position;
+                    dir.Normalize();
+                    GorillaTagger.Instance.rigidbody.linearVelocity += 25f * dir;
+                    Object.Destroy(C4Object);
+                    C4Object = null;
+                }
+                else
+                    C4Object.GetComponent<Renderer>().material.color = Color.red;
+            }
+        }
+
+        public static void DisableC4()
+        {
+            if (C4Object != null)
+            {
+                Object.Destroy(C4Object);
+                C4Object = null;
+            }
+        }
+
         public static void PiggybackGun()
         {
             if (GetGunInput(false))
