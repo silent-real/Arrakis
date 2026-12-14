@@ -197,8 +197,8 @@ namespace Arrakis
             {
                 new ButtonInfo { buttonText = "exit plr", overlapText = $"Exit {plrName}", method =() => Players(), isTogglable = false, toolTip = "Returns to the players page for the menu." },
                 new ButtonInfo { buttonText = "Tag plr", overlapText = $"Tag {plrName}", method =() => Advantage.TagPlayer(plr), isTogglable = true, toolTip = "Tags the person." },
-                new ButtonInfo { buttonText = "Mute plr", overlapText = $"Mute {plrName}", method =() => Important.MutePlayer(rig, true), isTogglable = true, toolTip = "Mutes the person." },
-                new ButtonInfo { buttonText = "Unmute plr", overlapText = $"Unmute {plrName}", method =() => Important.MutePlayer(rig, false), isTogglable = true, toolTip = "Unmutes the person." },
+                new ButtonInfo { buttonText = "Mute plr", overlapText = $"Mute {plrName}", method =() => Important.MutePlayer(rig, true), isTogglable = false, toolTip = "Mutes the person." },
+                new ButtonInfo { buttonText = "Unmute plr", overlapText = $"Unmute {plrName}", method =() => Important.MutePlayer(rig, false), isTogglable = false, toolTip = "Unmutes the person." },
                 new ButtonInfo { buttonText = "plr name", overlapText = $"Name: {plrName}", label = true },
                 new ButtonInfo { buttonText = "plr id", overlapText = $"UserID: {plr.UserId}", label = true },
                 new ButtonInfo { buttonText = "plr fps", overlapText = $"FPS: {rig.fps}", label = true },
