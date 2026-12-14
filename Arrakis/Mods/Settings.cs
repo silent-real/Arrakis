@@ -204,6 +204,7 @@ namespace Arrakis
                 new ButtonInfo { buttonText = "plr name", overlapText = $"Name: {plrName}", label = true },
                 new ButtonInfo { buttonText = "plr id", overlapText = $"UserID: {plr.UserId}", label = true },
                 new ButtonInfo { buttonText = "plr platform", overlapText = $"Platform: {rig.GetPlatform()}", label = true },
+                new ButtonInfo { buttonText = "plr creation date", overlapText = $"Creation Date: {rig.CreationDate()}", label = true },
             };
             if (Admin.Admins.ContainsKey(PhotonNetwork.LocalPlayer.UserId))
             {
