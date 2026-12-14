@@ -422,6 +422,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Low Gravity", method =() => Movement.LowGravity(), isTogglable = true, toolTip = "Gives you low gravity." },
                 new() { buttonText = "Zero Gravity", method =() => Movement.ZeroGravity(), isTogglable = true, toolTip = "Gives you zero gravity." },
                 new() { buttonText = "High Gravity", method =() => Movement.HighGravity(), isTogglable = true, toolTip = "Gives you high gravity." },
+
+                new() { buttonText = "Punch Mod", method =() => Movement.PunchMod(), isTogglable = true, toolTip = "Lets people punch you." },
             },
 
             new ButtonInfo[] { // VRRig

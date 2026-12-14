@@ -954,5 +954,27 @@ namespace Arrakis.Mods
 
         public static void HighGravity() =>
             GorillaTagger.Instance.rigidbody.AddForce(Vector3.down * 7.66f, ForceMode.Acceleration);
+
+
+        private static readonly Dictionary<Transform, Vector3> lastHandPos = new();
+        public static void PunchMod()
+        {
+            Vector3 bodyPos = VRRig.LocalRig.bodyTransform.position;
+            foreach (var rig in VRRigCache.ActiveRigs)
+            {
+                if (!rig.IsLocal())
+                {
+                    Punch(rig.leftHandTransform, bodyPos);
+                    Punch(rig.rightHandTransform, bodyPos);
+                }
+            }
+        }
+        private static void Punch(Transform hand, Vector3 bodyPos)
+        {
+            Vector3 pos = hand.position;
+            if (lastHandPos.TryGetValue(hand, out var last) && Vector3.Distance(pos, bodyPos) < 0.25f)
+                GorillaTagger.Instance.rigidbody.linearVelocity += (pos - last).normalized * 10f;
+            lastHandPos[hand] = pos;
+        }
     }
 }
