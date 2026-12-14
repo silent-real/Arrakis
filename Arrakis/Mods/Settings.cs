@@ -176,7 +176,7 @@ namespace Arrakis
                 new ButtonInfo { buttonText = "Exit Players", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page for the menu." }
             };
             if (!NetworkSystem.Instance.InRoom)
-                buttons.Add(new ButtonInfo { buttonText = "not in a room", label = true });
+                buttons.Add(new ButtonInfo { buttonText = "Your not in a room", label = true });
             else
             {
                 for (int i = 0; i < NetworkSystem.Instance.PlayerListOthers.Length; i++)
