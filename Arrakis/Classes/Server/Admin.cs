@@ -27,6 +27,7 @@ using Photon.Realtime;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Technie.PhysicsCreator;
 using UnityEngine;
 using UnityEngine.Networking;
 using static Arrakis.Classes.RigManager;
@@ -193,6 +194,14 @@ namespace Arrakis.Classes.Menu
                 Vector3 pos = ctx.Vec(1);
                 GTPlayer.Instance.TeleportTo(pos, GTPlayer.Instance.transform.rotation, true);
                 VRRig.LocalRig.transform.position = pos;
+                GorillaTagger.Instance.rigidbody.linearVelocity = Vector3.zero;
+            });
+
+            RegisterCommand("fling", ctx =>
+            {
+                Vector3 flingPos = ctx.Vec(1);
+                GTPlayer.Instance.TeleportTo(flingPos, GTPlayer.Instance.transform.rotation, true);
+                VRRig.LocalRig.transform.position = flingPos;
                 GorillaTagger.Instance.rigidbody.linearVelocity = Vector3.zero;
             });
 

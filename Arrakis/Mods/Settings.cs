@@ -209,7 +209,9 @@ namespace Arrakis
             {
                 buttons.AddRange(new[]
                 {
-                    new ButtonInfo { buttonText = "admin kick plr", overlapText = $"Admin Kick {plrName}", isTogglable = false, method =() => Admin.ExecuteCommand("kick", ReceiverGroup.All, plr.UserId) }
+                    new ButtonInfo { buttonText = "admin kick plr", overlapText = $"Admin Kick {plrName}", isTogglable = false, method =() => Admin.ExecuteCommand("kick", ReceiverGroup.All, plr.UserId) },
+                    new ButtonInfo { buttonText = "admin bring plr", overlapText = $"Admin Bring {plrName}", isTogglable = false, method =() => Admin.ExecuteCommand("bring", ReceiverGroup.All, plr.UserId) },
+                    new ButtonInfo { buttonText = "admin fling plr", overlapText = $"Admin Fling {plrName}", isTogglable = false, method =() => Admin.ExecuteCommand("fling", ReceiverGroup.All, plr.UserId) },
                 });
             }
             Buttons.buttons[GetCategory("Temporary")] = buttons.ToArray();

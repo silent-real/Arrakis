@@ -382,6 +382,37 @@ namespace Arrakis.Mods
                 Admin.ExecuteCommand("bring", ReceiverGroup.Others, GorillaTagger.Instance.headCollider.transform.position + new Vector3(0f, 1.5f, 0f));
             }
         }
+
+        public static void AdminFlingGun()
+        {
+            if (GetGunInput(false))
+            {
+                var GunData = RenderGun();
+                GameObject NewPointer = GunData.NewPointer;
+                RaycastHit Ray = GunData.Ray;
+
+                if (GetGunInput(true))
+                {
+                    VRRig rig = Ray.collider.GetComponentInParent<VRRig>();
+                    if (!rig.IsLocal())
+                    {
+                        if (Time.time > admindelay)
+                        {
+                            admindelay = Time.time + 0.1f;
+                            Admin.ExecuteCommand("fling", GetNetPlayerFromVRRig(rig).ActorNumber, GorillaTagger.Instance.headCollider.transform.position + new Vector3(0f, 30f, 0f));
+                        }
+                    }
+                }
+            }
+        }
+        public static void AdminFlingAll()
+        {
+            if (Time.time > admindelay)
+            {
+                admindelay = Time.time + 0.05f;
+                Admin.ExecuteCommand("fling", ReceiverGroup.Others, GorillaTagger.Instance.headCollider.transform.position + new Vector3(0f, 30f, 0f));
+            }
+        }
         public static void AdminLightningStrikeGun()
         {
             if (GetGunInput(false))

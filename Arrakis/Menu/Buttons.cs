@@ -784,6 +784,9 @@ namespace Arrakis.Menu
                 new() { buttonText = "Admin Bring Gun", method =() => Experimental.AdminBringGun(), isTogglable = true, toolTip = "Brings who you shoot if they are using the menu." },
                 new() { buttonText = "Admin Bring All", method =() => Experimental.AdminBringAll(), isTogglable = false, toolTip = "Brings everyone using the menu." },
 
+                new() { buttonText = "Admin Fling Gun", method =() => Experimental.AdminFlingGun(), isTogglable = true, toolTip = "Flings who you shoot if they are using the menu." },
+                new() { buttonText = "Admin Fling All", method =() => Experimental.AdminFlingAll(), isTogglable = false, toolTip = "Flings everyone using the menu." },
+
                 new() { buttonText = "Admin Restore Mic Gun", method =() => Experimental.AdminRestroeMicGun(), isTogglable = true, toolTip = "Restores the microphone of who you shoot." },
                 new() { buttonText = "Admin Restore Mic All", method =() => Experimental.AdminRestoreMicAll(), isTogglable = false, toolTip = "Restores the microphone of everyone." },
 
