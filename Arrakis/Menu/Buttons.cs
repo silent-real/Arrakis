@@ -472,6 +472,7 @@ namespace Arrakis.Menu
                 new() { buttonText = "Chams V2", method =() => Visual.Chams(1), disableMethod =() => Visual.DisableChams(), isTogglable = true, toolTip = "Lets you see everyone through only objects and walls." },
                 new() { buttonText = "Tracers", method =() => Visual.Tracers(), disableMethod =() => Visual.DisableTracers(), isTogglable = true, toolTip = "Points lines at everyone." },
                 new() { buttonText = "Box ESP", method =() => Visual.BoxESP(), disableMethod =() => Visual.DisableBoxESP(), isTogglable = true, toolTip = "Gives people boxes on them." },
+                new() { buttonText = "3D Box ESP", method =() => Visual.ThreeDBoxESP(), disableMethod =() => Visual.DisableThreeDBoxESP(), isTogglable = true, toolTip = "Gives people 3D boxes on them." },
                 new() { buttonText = "Hollow Box ESP", method =() => Visual.HollowBoxESP(), disableMethod =() => Visual.DisableHollowBoxESP(), isTogglable = true, toolTip = "Gives people hollow boxes on them."},
                 new() { buttonText = "Bone ESP", method =() => Visual.BoneESP(), disableMethod =() => Visual.DisableBoneESP(), isTogglable = true, toolTip = "Gives people bones on there body." },
                 new() { buttonText = "Bone V2 ESP", method =() => Visual.Chams(2), disableMethod =() => Visual.DisableChams(), isTogglable = true, toolTip = "Gives people bones on there body that you can only see behind walls." },

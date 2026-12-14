@@ -25,11 +25,8 @@ using Arrakis.Managers;
 using Arrakis.Menu;
 using GorillaExtensions;
 using GorillaLocomotion;
-using Pathfinding.RVO;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using Technie.PhysicsCreator;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -536,6 +533,117 @@ namespace Arrakis.Mods
             foreach (var st in boxEspPool.Values)
                 if (st.obj != null) Object.Destroy(st.obj);
             boxEspPool.Clear();
+        }
+
+        private sealed class EdgeEspState { public GameObject root; public Transform[] edges; public Material mat; }
+        private static readonly Dictionary<VRRig, EdgeEspState> box3DPool = new Dictionary<VRRig, EdgeEspState>();
+
+        private static readonly Vector3 EspBoxOffset = new Vector3(0f, -0.2f, 0f);
+        private static readonly Vector3 EspBoxSize = new Vector3(0.65f, 0.9f, 0.65f);
+
+        private static readonly Vector3[] cubeSigns =
+        {
+            new Vector3(-1,-1,-1), new Vector3(1,-1,-1), new Vector3(1,-1,1), new Vector3(-1,-1,1),
+            new Vector3(-1, 1,-1), new Vector3(1, 1,-1), new Vector3(1, 1,1), new Vector3(-1, 1,1),
+        };
+        private static readonly int[,] cubeEdges =
+        {
+            {0,1},{1,2},{2,3},{3,0},
+            {4,5},{5,6},{6,7},{7,4},
+            {0,4},{1,5},{2,6},{3,7}
+        };
+        private static readonly Vector3[] corners3D = new Vector3[8];
+        private static readonly List<VRRig> box3DStale = new List<VRRig>();
+
+        private static Color GetEspColor(VRRig rig) =>
+            followmenutheme ? backgroundColor.GetCurrentColor() : rig.playerColor;
+
+        private static void DestroyEdgeState(EdgeEspState st)
+        {
+            if (st == null) return;
+            if (st.root != null) Object.Destroy(st.root);
+            if (st.mat != null) Object.Destroy(st.mat);
+            st.root = null;
+            st.mat = null;
+            st.edges = null;
+        }
+
+        private static EdgeEspState CreateEdgeState(int count)
+        {
+            var st = new EdgeEspState
+            {
+                root = new GameObject("Arrakis_3DBoxESP"),
+                edges = new Transform[count],
+                mat = new Material(EspText)
+            };
+            for (int i = 0; i < count; i++)
+            {
+                GameObject e = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Object.Destroy(e.GetComponent<Collider>());
+                e.transform.SetParent(st.root.transform, false);
+                var r = e.GetComponent<Renderer>();
+                r.sharedMaterial = st.mat;
+                r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                st.edges[i] = e.transform;
+            }
+            return st;
+        }
+
+        private static void PlaceEdge(Transform edge, Vector3 a, Vector3 b, float width)
+        {
+            Vector3 dir = b - a;
+            float len = dir.magnitude;
+            if (len < 0.0001f) return;
+            edge.position = (a + b) * 0.5f;
+            edge.rotation = Quaternion.LookRotation(dir);
+            edge.localScale = new Vector3(width, width, len);
+        }
+
+        private static float EspWidth(Vector3 camPos, Vector3 target) =>
+            Mathf.Clamp(Vector3.Distance(camPos, target) * 0.004f, 0.006f, 0.05f);
+
+        public static void ThreeDBoxESP()
+        {
+            if (!NetworkSystem.Instance.InRoom) { DisableThreeDBoxESP(); return; }
+            Camera cam = Camera.main;
+            if (cam == null) return;
+            box3DStale.Clear();
+            foreach (var pair in box3DPool)
+                if (pair.Key == null || !VRRigCache.ActiveRigs.Contains(pair.Key))
+                    box3DStale.Add(pair.Key);
+            foreach (var r in box3DStale)
+            {
+                DestroyEdgeState(box3DPool[r]);
+                box3DPool.Remove(r);
+            }
+            Vector3 camPos = cam.transform.position;
+            Vector3 half = EspBoxSize * 0.5f;
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig == null || rig.IsLocal()) continue;
+                if (!box3DPool.TryGetValue(rig, out var st) || st.root == null)
+                {
+                    DestroyEdgeState(st);
+                    st = CreateEdgeState(12);
+                    box3DPool[rig] = st;
+                }
+                Vector3 c = rig.transform.position + EspBoxOffset;
+                Quaternion yaw = Quaternion.Euler(0f, rig.transform.eulerAngles.y, 0f);
+                float w = EspWidth(camPos, c);
+                for (int i = 0; i < 8; i++)
+                    corners3D[i] = c + yaw * Vector3.Scale(half, cubeSigns[i]);
+                for (int i = 0; i < 12; i++)
+                    PlaceEdge(st.edges[i], corners3D[cubeEdges[i, 0]], corners3D[cubeEdges[i, 1]], w);
+                st.mat.color = GetEspColor(rig);
+            }
+        }
+
+        public static void DisableThreeDBoxESP()
+        {
+            foreach (var st in box3DPool.Values)
+                DestroyEdgeState(st);
+            box3DPool.Clear();
         }
 
         private sealed class HollowState { public GameObject obj; public TextMesh text; }
@@ -1857,6 +1965,7 @@ namespace Arrakis.Mods
                 DisableSelfBoneESP();
                 DisableBoxESP();
                 DisableHollowBoxESP();
+                DisableThreeDBoxESP();
                 DisableNameTags();
                 DisableIdNameTags();
                 DisablePlatformNameTags();
@@ -1888,6 +1997,8 @@ namespace Arrakis.Mods
                 boxEspPool.Remove(rig);
                 if (hollowBoxPool.TryGetValue(rig, out var hb) && hb.obj != null) Object.Destroy(hb.obj);
                 hollowBoxPool.Remove(rig);
+                if (box3DPool.TryGetValue(rig, out var b3)) DestroyEdgeState(b3);
+                box3DPool.Remove(rig);
                 RemoveTag(rig, TagKind.Name); nameTagPool.Remove(rig);
                 RemoveTag(rig, TagKind.Id); IDnameTagPool.Remove(rig);
                 RemoveTag(rig, TagKind.Platform); PlatformnameTagPool.Remove(rig);
