@@ -89,6 +89,19 @@ namespace Arrakis.Mods
         };
         public static void SpeedBoost() =>
             GTPlayer.Instance.maxJumpSpeed = currentSpeedboostAmount;
+
+        public static void GripSpeedBoost()
+        {
+            if (InputManager.GetInput(InputManager.InputType.Grip, InputManager.Hand.Right))
+            {
+                GTPlayer.Instance.maxJumpSpeed = currentSpeedboostAmount;
+            }
+            if (InputManager.GetInput(InputManager.InputType.Grip, InputManager.Hand.Left))
+            {
+                GTPlayer.Instance.maxJumpSpeed = currentSpeedboostAmount;
+            }
+        }
+
         public static void ChangeSpeedBoostAmount(bool increment = true)
         {
             if (increment)

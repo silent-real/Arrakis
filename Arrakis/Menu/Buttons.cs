@@ -400,6 +400,7 @@ namespace Arrakis.Menu
 
                 new() { buttonText = "PSA <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.PSA(), isTogglable = true, toolTip = "Lets you psa.", isKeybind = true },
                 new() { buttonText = "Speed Boost", method =() => Movement.SpeedBoost(), isTogglable = true, toolTip = "Gives you a speed boost and lets you adjust speed in settings." },
+                new() { buttonText = "Grip Speed Boost <color=grey>[<color=cyan>G</color>]</color>", method =() => Movement.GripSpeedBoost(), isTogglable = true, toolTip = "Gives you a speed boost when holding grip and lets you adjust speed in settings." },
 
                 new() { buttonText = "Slide Control", method =() => Movement.SlideControl(), disableMethod =() => Movement.FixSlideControl(), isTogglable = true, toolTip = "Gives you more control on ice." },
 
