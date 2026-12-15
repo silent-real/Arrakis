@@ -1,5 +1,5 @@
 ﻿/*
- * Arrakis | Patches/Patchers/CalibrationCubePatch.cs
+ * Arrakis | Patches/Safety/CalibrationCubePatch.cs
  *
  * Copyright (C) 2026 Arrakis
  * https://github.com/silent-real/Arrakis
@@ -24,7 +24,7 @@
 using GorillaNetworking;
 using HarmonyLib;
 
-namespace Arrakis.Patches
+namespace Arrakis.Patches.Safety
 {
     [HarmonyPatch(typeof(CalibrationCube), nameof(CalibrationCube.OnCollisionExit))]
     public class CalibrationCubePatch
