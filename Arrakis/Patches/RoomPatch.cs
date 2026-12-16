@@ -25,9 +25,13 @@ namespace Arrakis.Patches
     [HarmonyPatch(typeof(NetworkSystemPUN), nameof(NetworkSystemPUN.ConnectToRoom))]
     public class RoomPatch
     {
+        private const string theShitValue = "PROTECTED";
         public static void Prefix(string roomName, RoomConfig opts, int regionIndex = -1)
         {
-            opts.CustomProps["platform"] = "PROTECTED"; // i think
+            // ok so this works
+            // im gonna do a lil more testing before release v2.9.2 -nova
+            opts.CustomProps["platform"] = theShitValue;
+            opts.SearchFilter["platform"] = theShitValue;
         }
     }
 }
