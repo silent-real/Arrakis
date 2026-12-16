@@ -31,7 +31,10 @@ namespace Arrakis.Patches
             // ok so this works
             // im gonna do a lil more testing before release v2.9.2 -nova
             opts.CustomProps["platform"] = theShitValue;
-            opts.SearchFilter["platform"] = theShitValue;
+            if (opts.SearchFilter != null) // oops
+            {
+                opts.SearchFilter["platform"] = theShitValue;
+            }
         }
     }
 }
