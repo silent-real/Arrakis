@@ -430,6 +430,8 @@ namespace Arrakis.Menu
 
                 new() { buttonText = "Long Jump Helper <color=grey>[<color=cyan>A</color>]</color>", method =() => Movement.LongJumpHelper(), isTogglable = true, toolTip = "Helps you with long jumps." },
 
+                new() { buttonText = "Car Monkey", method =() => Movement.CarMonkey(), isTogglable = true, toolTip = "Lets you drive using your joysticks." },
+
                 new() { buttonText = "Up And Down", method =() => Movement.UpAndDown(), isTogglable = true, toolTip = "Lets you go up and down when using triggers." },
                 new() { buttonText = "Left And Right", method =() => Movement.LeftAndRight(), isTogglable = true, toolTip = "Lets you go left and right when using triggers." },
 

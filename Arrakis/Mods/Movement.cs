@@ -18,8 +18,6 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using System.Collections.Generic;
-using System.Linq;
 using Arrakis.Classes;
 using Arrakis.Extensions;
 using Arrakis.Managers;
@@ -28,10 +26,13 @@ using GorillaExtensions;
 using GorillaLocomotion;
 using GorillaLocomotion.Climbing;
 using Photon.Pun;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
 using static Arrakis.Menu.Main;
+using static GorillaTag.ScienceExperimentManager;
 
 namespace Arrakis.Mods
 {
@@ -1067,6 +1068,19 @@ namespace Arrakis.Mods
             {
                 GTPlayer.Instance.bodyCollider.attachedRigidbody.AddForce(Vector3.up * 3.6f, ForceMode.Acceleration);
             }
+        }
+
+        private static Vector3 driveDirec;
+        private static float driveS = 10f;
+        public static void CarMonkey()
+        {
+            Vector2 stick = InputManager.GetAxis(InputManager.Hand.Right);
+            driveDirec = Vector2.Lerp(driveDirec, stick, 0.05f);
+            Vector3 pos = GorillaTagger.Instance.bodyCollider.transform.forward * driveDirec.y + GorillaTagger.Instance.bodyCollider.transform.right * driveDirec.x;
+            Physics.Raycast(GorillaTagger.Instance.bodyCollider.transform.position - new Vector3(0f, 0.2f, 0f), Vector3.down, out var Ray, 512f, GTPlayer.Instance.locomotionEnabledLayers);
+            Vector3 velo = pos * driveS;
+            if (Ray.distance < 0.2f && (Mathf.Abs(driveDirec.x) > 0.05f || Mathf.Abs(driveDirec.y) > 0.05f))
+                GorillaTagger.Instance.rigidbody.linearVelocity = new Vector3(velo.x, GorillaTagger.Instance.rigidbody.linearVelocity.y, velo.z);
         }
 
 
