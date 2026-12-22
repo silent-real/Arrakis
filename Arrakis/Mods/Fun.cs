@@ -114,15 +114,6 @@ namespace Arrakis.Mods
             cosmetics.OnCosmeticsUpdated?.Invoke();
         }
 
-        public static void FixHead()
-        {
-            VRRig.LocalRig.head.trackingRotationOffset.x = 0f;
-            VRRig.LocalRig.head.trackingRotationOffset.y = 0f;
-            VRRig.LocalRig.head.trackingRotationOffset.z = 0f;
-        }
-        public static void UpsidedownHead() =>
-            VRRig.LocalRig.head.trackingRotationOffset.z = 180f;
-
         public static void GrabBug()
         {
             if (InputManager.GetInput(InputManager.InputType.Grip, InputManager.Hand.Right, !XRSettings.isDeviceActive))
