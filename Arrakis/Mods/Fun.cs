@@ -18,6 +18,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+using Arrakis.Classes;
 using Arrakis.Extensions;
 using Arrakis.Managers;
 using Arrakis.Notifications;
@@ -476,6 +477,57 @@ namespace Arrakis.Mods
                 }
             }
             catch { }
+        }
+
+        public static void SpazCosmetics() // Taken from my private client again -nova
+        {
+            if (!isSpamming)
+            {
+                isSpamming = true;
+                spamCoroutine = CRunner.instance.StartCoroutine(SpamAllCosmeticsCoroutine());
+            }
+            Safety.RPCProc();
+        }
+        public static void StopSpaz() =>
+            StopSpamming();
+
+        private static Coroutine spamCoroutine;
+        private static bool isSpamming;
+        private static IEnumerator SpamAllCosmeticsCoroutine()
+        {
+            CosmeticsController controller = CosmeticsController.instance;
+            if (controller == null)
+            {
+                isSpamming = false;
+                yield break;
+            }
+            var categories = (CosmeticsController.CosmeticCategory[])System.Enum.GetValues(typeof(CosmeticsController.CosmeticCategory));
+            while (isSpamming && PhotonNetwork.IsConnectedAndReady)
+            {
+                foreach (var category in categories)
+                {
+                    int count = controller.GetCategorySize(category);
+                    if (count <= 0) continue;
+                    int index = UnityEngine.Random.Range(0, count);
+                    var cosmetic = controller.GetCosmetic(category, index);
+
+                    if (cosmetic.isNullItem)
+                        continue;
+                    controller.PressWardrobeItemButton(cosmetic, false, false);
+                    yield return new WaitForSeconds(0.1f);
+                }
+            }
+            isSpamming = false;
+        }
+
+        private static void StopSpamming()
+        {
+            if (spamCoroutine != null)
+            {
+                CRunner.instance.StopCoroutine(spamCoroutine);
+                spamCoroutine = null;
+            }
+            isSpamming = false;
         }
 
         public static IEnumerator ProcessCosmetics(int mode = 0)

@@ -595,7 +595,7 @@ namespace Arrakis.Menu
                 new() { buttonText = "Board Gun", method =() => Fun.BoardGun(), isTogglable = true, toolTip = "Spawns a hover board to where you shoot." },
 
                 new() { buttonText = "Unlock All Cosmetics", method =() => Fun.UnlockAllCosmetics(), isTogglable = false, toolTip = "Unlocks every cosmetic." },
-
+                
                 new() { buttonText = "Give All Resources [SI]", method =() => Fun.GiveAllResources(), isTogglable = true, toolTip = "Gives alot of every resource." },
                 new() { buttonText = "Unlock All [SI]", method =() => Fun.SIUnlockAll(), isTogglable = true, toolTip = "Unlocks every super item." },
 
@@ -607,6 +607,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Spin Holdables", method =() => Fun.SpinHoldables(), isTogglable = true, toolTip = "Makes holdables spin in your hands." },
                 new() { buttonText = "Juggle Holdables", method =() => Fun.JuggleHoldables(), isTogglable = true, toolTip = "Juggles your holdables like tittys." },
                 new() { buttonText = "Orbit Holdables", method =() => Fun.OrbitHoldables(), isTogglable = true, toolTip = "Orbits your holdables around you." },
+
+                new() { buttonText = "Spaz Cosmetics", method =() => Fun.SpazCosmetics(), disableMethod =() => Fun.StopSpaz(), isTogglable = true, toolTip = "Spazes your cosmetic in your inventory." },
 
                 new() { buttonText = "Spaz Tryon Hats", method =() => Fun.SpazTryonHats(), isTogglable = true, toolTip = "Spazes the try on room with hats." },
                 new() { buttonText = "Spaz Tryon Face", method =() => Fun.SpazTryonFace(), isTogglable = true, toolTip = "Spazes the try on room with face." },
