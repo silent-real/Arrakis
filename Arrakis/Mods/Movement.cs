@@ -511,6 +511,13 @@ namespace Arrakis.Mods
         public static void SpazHead() =>
             VRRig.LocalRig.head.rigTarget.eulerAngles = new Vector3(UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(0, 360), UnityEngine.Random.Range(0, 360));
 
+        public static void FixHead()
+        {
+            VRRig.LocalRig.head.trackingRotationOffset.x = 0f;
+            VRRig.LocalRig.head.trackingRotationOffset.y = 0f;
+            VRRig.LocalRig.head.trackingRotationOffset.z = 0f;
+        }
+
 
         private static float headSpinSpeed = 10f;
         public static void SpinHead(string axis)

@@ -451,9 +451,10 @@ namespace Arrakis.Menu
                 new() { buttonText = "Spaz Hands", method =() => Movement.SpazHands(), isTogglable = true, toolTip = "Makes your hands spaz out." },
                 new() { buttonText = "Spaz Head", method =() => Movement.SpazHead(), isTogglable = true, toolTip = "Makes your head spaz out." },
 
-                new() { buttonText = "Spin Head X", method =() => Movement.SpinHead("x"), isTogglable = true, toolTip = "Spins your head on the x axis." },
-                new() { buttonText = "Spin Head Y", method =() => Movement.SpinHead("y"), isTogglable = true, toolTip = "Spins your head on the y axis." },
-                new() { buttonText = "Spin Head Z", method =() => Movement.SpinHead("z"), isTogglable = true, toolTip = "Spins your head on the z axis." },
+                new() { buttonText = "Spin Head X", method =() => Movement.SpinHead("x"), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Spins your head on the x axis." },
+                new() { buttonText = "Spin Head Y", method =() => Movement.SpinHead("y"), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Spins your head on the y axis." },
+                new() { buttonText = "Spin Head Z", method =() => Movement.SpinHead("z"), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Spins your head on the z axis." },
+                new() { buttonText = "Fix Head", method =() => Movement.FixHead(), isTogglable = false, toolTip = "Fixes your head incase any mod breaks it." },
 
                 new() { buttonText = "Rig Gun", method =() => Movement.RigGun(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Moves your rig to where you shoot." },
                 new() { buttonText = "Grab Rig <color=grey>[<color=cyan>G</color>]</color>", method =() => Movement.GrabRig(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Lets you grab your rig when holding <color=grey>[<color=cyan>G</color>]</color>." },
