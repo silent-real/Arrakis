@@ -22,6 +22,7 @@ using Arrakis.Classes;
 using Arrakis.Extensions;
 using Arrakis.Managers;
 using Arrakis.Patches.Patchers;
+using ExitGames.Client.Photon;
 using GorillaExtensions;
 using GorillaLocomotion;
 using GorillaLocomotion.Climbing;
@@ -80,6 +81,27 @@ namespace Arrakis.Mods
             GorillaTagger.Instance.rigidbody.AddForce(-Physics.gravity, ForceMode.Acceleration);
             if (InputManager.GetInput(InputManager.InputType.Primary, InputManager.Hand.Right, !XRSettings.isDeviceActive))
                 GorillaTagger.Instance.transform.position += GorillaTagger.Instance.headCollider.transform.forward * Time.deltaTime * 23f;
+        }
+
+        public static void BarkFly() // taken from my private client -nova
+        {
+            Rigidbody rb = GTPlayer.Instance.bodyCollider.attachedRigidbody;
+            if (rb == null || !XRSettings.isDeviceActive)
+                return;
+
+            Vector2 left = InputManager.GetAxis(InputManager.Hand.Left);
+            Vector2 right = InputManager.GetAxis(InputManager.Hand.Right);
+
+            Transform body = GTPlayer.Instance.bodyCollider.transform;
+            Vector3 forward = Vector3.ProjectOnPlane(body.forward, Vector3.up).normalized;
+            Vector3 rightDir = Vector3.ProjectOnPlane(body.right, Vector3.up).normalized;
+
+            Vector3 movement = rightDir * left.x + forward * left.y + Vector3.up * right.y;
+
+            rb.AddForce(-Physics.gravity, ForceMode.Acceleration);
+            rb.linearVelocity = Vector3.zero;
+
+            GorillaTagger.Instance.rigidbody.transform.position += movement * 15f * Time.deltaTime;
         }
 
         public static int currentSpeedBoostIndex = 0;
