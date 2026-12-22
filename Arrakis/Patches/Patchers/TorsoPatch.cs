@@ -18,9 +18,10 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using System;
 using Arrakis.Mods;
+using GorillaLocomotion;
 using HarmonyLib;
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -31,6 +32,7 @@ namespace Arrakis.Patches.Patchers
     {
         public static event Action VRRigLateUpdate;
         public static bool enabled;
+        public static bool upsideDown;
         public static int mode = 0;
 
         public static void Postfix(VRRig __instance)
@@ -53,6 +55,9 @@ namespace Arrakis.Patches.Patchers
                             break;
                         case 3:
                             rotation = Quaternion.Euler(0f, Movement.VRRigTorso.transform.rotation.eulerAngles.y, 0f);
+                            break;
+                        case 4:
+                            rotation = GTPlayerTransform.BodyRotation;
                             break;
                     }
                     __instance.transform.rotation = rotation;

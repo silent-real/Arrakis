@@ -439,6 +439,8 @@ namespace Arrakis.Menu
                 new() { buttonText = "Punch Mod", method =() => Movement.PunchMod(), isTogglable = true, toolTip = "Lets people punch you." },
 
                 new() { buttonText = "Bunny Hop", method =() => Movement.BunnyHop(), isTogglable = true, toolTip = "Makes you bhop." },
+
+                new() { buttonText = "Upsidedown", enableMethod =() => TorsoPatch.VRRigLateUpdate += Movement.Upsidedown, disableMethod =() => { TorsoPatch.VRRigLateUpdate -= Movement.Upsidedown; Movement.DisableUpsidedown(); }, isTogglable = true, toolTip = "Makes your rig and view upsidedown." },
             },
 
             new ButtonInfo[] { // VRRig

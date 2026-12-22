@@ -1096,7 +1096,7 @@ namespace Arrakis.Mods
         private static float driveS = 10f;
         public static void CarMonkey()
         {
-            Vector2 stick = InputManager.GetAxis(InputManager.Hand.Right);
+            Vector2 stick = InputManager.GetAxis(InputManager.Hand.Left);
             driveDirec = Vector2.Lerp(driveDirec, stick, 0.05f);
             Vector3 pos = GorillaTagger.Instance.bodyCollider.transform.forward * driveDirec.y + GorillaTagger.Instance.bodyCollider.transform.right * driveDirec.x;
             Physics.Raycast(GorillaTagger.Instance.bodyCollider.transform.position - new Vector3(0f, 0.2f, 0f), Vector3.down, out var Ray, 512f, GTPlayer.Instance.locomotionEnabledLayers);
@@ -1133,6 +1133,36 @@ namespace Arrakis.Mods
             if (Ray.distance < 0.15f)
                 GorillaTagger.Instance.rigidbody.linearVelocity =
                     new Vector3(GorillaTagger.Instance.rigidbody.linearVelocity.x, GTPlayer.Instance.jumpMultiplier * 3.1212f, GorillaTagger.Instance.rigidbody.linearVelocity.z);
+        }
+
+
+        private static bool flipApplied;
+        private static Quaternion normalRot = Quaternion.identity;
+        private static Quaternion upsideDownRot = Quaternion.identity;
+
+        public static void Upsidedown()
+        {
+            if (GTPlayer.Instance == null || GTPlayer.Instance.playerRigidBody == null) return;
+            TorsoPatch.upsideDown = true;
+            if (!flipApplied)
+            {
+                float yaw = GorillaTagger.Instance.mainCamera.transform.eulerAngles.y;
+                Vector3 forward = Quaternion.Euler(0f, yaw, 0f) * Vector3.forward;
+                normalRot = GTPlayer.Instance.playerRigidBody.rotation;
+                upsideDownRot = Quaternion.AngleAxis(180f, forward) * normalRot;
+                flipApplied = true;
+            }
+            ToggleTorsoPatch(true, 4);
+            GTPlayerTransform.ApplyRotationOverride(upsideDownRot, Time.frameCount);
+        }
+
+        public static void DisableUpsidedown()
+        {
+            TorsoPatch.upsideDown = false;
+            ToggleTorsoPatch(false);
+            if (!flipApplied) return;
+            flipApplied = false;
+            GTPlayerTransform.ApplyRotationOverride(normalRot, Time.frameCount);
         }
 
         public static void UpAndDown()
