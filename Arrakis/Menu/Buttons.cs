@@ -571,8 +571,6 @@ namespace Arrakis.Menu
             new ButtonInfo[] { // Fun
                 new() { buttonText = "Exit Fun", method =() => CurrentCategoryName = "Main", isTogglable = false, toolTip = "Returns to the main page for the menu." },
 
-                new() { buttonText = "Upsidedown Head", method =() => Fun.UpsidedownHead(), disableMethod =() => Fun.FixHead(), isTogglable = true, toolTip = "Makes your head go upsidedown." },
-
                 new() { buttonText = "Grab Bug", method =() => Fun.GrabBug(), isTogglable = true, toolTip = "Lets you grab the bug." },
                 new() { buttonText = "Grab Bat", method =() => Fun.GrabBat(), isTogglable = true, toolTip = "Lets you grab the bat." },
 
