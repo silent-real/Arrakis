@@ -161,6 +161,7 @@ namespace Arrakis
 
         public static bool buttonAnimation = false;
         public static bool scaleWithPlayer = false;
+        public static bool flipMenu = false;
 
         public static void JoinDiscord()
         {
