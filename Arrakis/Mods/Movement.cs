@@ -518,6 +518,13 @@ namespace Arrakis.Mods
             VRRig.LocalRig.head.trackingRotationOffset.z = 0f;
         }
 
+        public static void UpsidedownHead() =>
+            VRRig.LocalRig.head.trackingRotationOffset.z = 180f;
+        public static void BackwardsHead() =>
+           VRRig.LocalRig.head.trackingRotationOffset.y = 180f;
+        public static void SidewaysHead() =>
+            VRRig.LocalRig.head.trackingRotationOffset.y = 90f;
+
 
         private static float headSpinSpeed = 10f;
         public static void SpinHead(string axis)

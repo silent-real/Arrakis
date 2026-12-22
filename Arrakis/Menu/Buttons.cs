@@ -456,6 +456,10 @@ namespace Arrakis.Menu
                 new() { buttonText = "Spin Head Z", method =() => Movement.SpinHead("z"), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Spins your head on the z axis." },
                 new() { buttonText = "Fix Head", method =() => Movement.FixHead(), isTogglable = false, toolTip = "Fixes your head incase any mod breaks it." },
 
+                new() { buttonText = "Upsidedown Head", method =() => Movement.UpsidedownHead(), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Makes your head upsidedown." },
+                new() { buttonText = "Backwards Head", method =() => Movement.BackwardsHead(), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Makes your head backwards." },
+                new() { buttonText = "Sideways Head", method =() => Movement.SidewaysHead(), disableMethod =() => Movement.FixHead(), isTogglable = true, toolTip = "Makes your head sideways." },
+
                 new() { buttonText = "Rig Gun", method =() => Movement.RigGun(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Moves your rig to where you shoot." },
                 new() { buttonText = "Grab Rig <color=grey>[<color=cyan>G</color>]</color>", method =() => Movement.GrabRig(), disableMethod =() => Movement.FixRig(), isTogglable = true, toolTip = "Lets you grab your rig when holding <color=grey>[<color=cyan>G</color>]</color>." },
                 new() { buttonText = "Smooth Rig", enableMethod =() => PhotonNetwork.SerializationRate = 35, disableMethod =() => PhotonNetwork.SerializationRate = 10, isTogglable = true, toolTip = "Makes your rig smooth to other players." },
