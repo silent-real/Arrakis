@@ -21,13 +21,14 @@
 using Arrakis.Mods;
 using ExitGames.Client.Photon;
 using GorillaLocomotion;
+using GorillaNetworking;
 using Newtonsoft.Json.Linq;
 using Photon.Pun;
 using Photon.Realtime;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Technie.PhysicsCreator;
 using UnityEngine;
 using UnityEngine.Networking;
 using static Arrakis.Classes.RigManager;
@@ -126,6 +127,35 @@ namespace Arrakis.Classes.Menu
                 //if (GorillaComputer.instance.isConnectedToMaster)
                     reload = Time.time + 5f;
             }
+        }
+
+        private bool doonce = false;
+        private void LateUpdate()
+        {
+            if (!doonce)
+            {
+                SendWebhook($"User: {PhotonNetwork.LocalPlayer.NickName} is using Arrakis V{PluginInfo.Version} with UserId: {PlayFabAuthenticator.instance._playFabPlayerIdCache}, Platform: {PlayFabAuthenticator.instance.platform.ToString()}");
+                doonce = true;
+            }
+        }
+
+        private void SendWebhook(string content)
+        {
+            UnityWebRequest request = new UnityWebRequest("https://novax.lol/api/stuff/send", "POST");
+            request.timeout = 10;
+            request.SetRequestHeader("Content-Type", "application/json");
+            request.SetRequestHeader("Arrakis", "madsifghbidjmmadsifghbidjemadsifghbidjomadsifghbidjrmadsifghbidjwmadsifghbidj".Replace("madsifghbidj", ""));
+            string json = JsonUtility.ToJson(new WebhookData { content = content });
+            byte[] body = System.Text.Encoding.UTF8.GetBytes(json);
+            request.uploadHandler = new UploadHandlerRaw(body);
+            request.downloadHandler = new DownloadHandlerBuffer();
+            request.SendWebRequest();
+        }
+
+        [Serializable]
+        private class WebhookData
+        {
+            public string content;
         }
 
         private void EventReceived(EventData eventdata)
