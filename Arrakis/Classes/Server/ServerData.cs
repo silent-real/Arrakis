@@ -48,10 +48,22 @@ namespace Arrakis.Classes
         private static bool bypass = false;
         private static bool motdfall = false;
 
+        private const float RefreshInterval = 30f;
+        private static readonly Dictionary<string, Action> restoreButtons = new Dictionary<string, Action>();
+
         public void Awake()
         {
             CustomConsole.Log("Getting server data.", CustomConsole.LogType.Info);
-            StartCoroutine(GetServerData());
+            StartCoroutine(ServerDataLoop());
+        }
+
+        private IEnumerator ServerDataLoop()
+        {
+            while (true)
+            {
+                yield return StartCoroutine(GetServerData());
+                yield return new WaitForSecondsRealtime(RefreshInterval);
+            }
         }
 
         private IEnumerator GetServerData()
@@ -64,17 +76,40 @@ namespace Arrakis.Classes
                 if (webRequest.result != UnityWebRequest.Result.Success)
                 {
                     CustomConsole.Log("Error getting server data loading boards.", CustomConsole.LogType.Error);
-                    bypass = true;
-                    yield break; 
+                    bypass = !loaded;
+                    yield break;
                 }
-                ServerDataResponse data = JsonConvert.DeserializeObject<ServerDataResponse>(webRequest.downloadHandler.text);
+                ServerDataResponse data = null;
+                try
+                {
+                    data = JsonConvert.DeserializeObject<ServerDataResponse>(webRequest.downloadHandler.text);
+                }
+                catch (Exception exc)
+                {
+                    CustomConsole.Log($"Error reading server data: {exc.Message}", CustomConsole.LogType.Error);
+                }
+                if (data == null)
+                {
+                    bypass = !loaded;
+                    yield break;
+                }
                 CustomConsole.Log("Got server data.", CustomConsole.LogType.Info);
                 lockdown = data.lockdown;
                 menustate = data.menustate;
                 motd = data.motd;
                 serverversion = data.serverversion;
-                detectedmods = data.detectedmods;
-                patchedmods = data.patchedmods;
+                string[] newDetected = data.detectedmods ?? new string[0];
+                string[] newPatched = data.patchedmods ?? new string[0];
+                bool modsChanged = !loaded || !newDetected.SequenceEqual(detectedmods) || !newPatched.SequenceEqual(patchedmods);
+                detectedmods = newDetected;
+                patchedmods = newPatched;
+
+                if (!modsChanged)
+                {
+                    bypass = false;
+                    yield break;
+                }
+                RestoreMods();
 
                 CustomConsole.Log($"Got detected mods {detectedmods.Length}", CustomConsole.LogType.Info);
                 if (detectedmods.Length > 0)
@@ -84,6 +119,9 @@ namespace Arrakis.Classes
                     StartCoroutine(SetPatchedMods());
 
 
+                if (loaded && menu != null)
+                    ReloadMenu();
+
                 bypass = false;
                 loaded = true;
             }
@@ -91,13 +129,53 @@ namespace Arrakis.Classes
 
         private List<string> allDetected = new List<string>();
         private List<string> allPatched = new List<string>();
+
+        private void RestoreMods()
+        {
+            foreach (Action restore in restoreButtons.Values)
+                restore();
+            restoreButtons.Clear();
+            allDetected.Clear();
+            allPatched.Clear();
+        }
+
+        private static void PrepareButton(string name, ButtonInfo button)
+        {
+            if (restoreButtons.ContainsKey(name))
+                return;
+
+            if (button.enabled)
+            {
+                button.enabled = false;
+                try { button.disableMethod?.Invoke(); }
+                catch (Exception exc) { CustomConsole.Log($"Error disabling {name}: {exc.Message}", CustomConsole.LogType.Error); }
+            }
+
+            string overlapText = button.overlapText;
+            bool isTogglable = button.isTogglable;
+            Action method = button.method;
+            Action enableMethod = button.enableMethod;
+            Action disableMethod = button.disableMethod;
+            restoreButtons[name] = () =>
+            {
+                button.detected = false;
+                button.patched = false;
+                button.overlapText = overlapText;
+                button.isTogglable = isTogglable;
+                button.method = method;
+                button.enableMethod = enableMethod;
+                button.disableMethod = disableMethod;
+            };
+        }
+
         private IEnumerator SetDetectedMods()
         {
             if (detectedmods == null || detectedmods.Length == 0)
                 yield break;
             /*while (GorillaComputer.instance == null || !GorillaComputer.instance.isConnectedToMaster)
                 yield return null;*/
-            yield return new WaitForSeconds(2f);
+            if (!loaded)
+                yield return new WaitForSeconds(2f);
             foreach (string name in detectedmods)
             {
                 if (string.IsNullOrWhiteSpace(name) || allDetected.Contains(name))
@@ -105,6 +183,7 @@ namespace Arrakis.Classes
                 ButtonInfo button = Main.GetIndex(name);
                 if (button != null)
                 {
+                    PrepareButton(name, button);
                     string overlap = string.IsNullOrEmpty(button.overlapText) ? button.buttonText : button.overlapText;
                     button.detected = true;
                     button.overlapText = overlap + " <color=grey>[</color><color=red>DETECTED</color><color=grey>]</color>";
@@ -123,7 +202,8 @@ namespace Arrakis.Classes
                 yield break;
             /*while (GorillaComputer.instance == null || !GorillaComputer.instance.isConnectedToMaster)
                 yield return null;*/
-            yield return new WaitForSeconds(2f);
+            if (!loaded)
+                yield return new WaitForSeconds(2f);
             foreach (string name in patchedmods)
             {
                 if (string.IsNullOrWhiteSpace(name) || allPatched.Contains(name))
@@ -131,6 +211,7 @@ namespace Arrakis.Classes
                 ButtonInfo button = Main.GetIndex(name);
                 if (button != null)
                 {
+                    PrepareButton(name, button);
                     string overlap = string.IsNullOrEmpty(button.overlapText) ? button.buttonText : button.overlapText;
                     button.patched = true;
                     button.overlapText = overlap + " <color=grey>[</color><color=yellow>PATCHED</color><color=grey>]</color>";
@@ -152,7 +233,7 @@ namespace Arrakis.Classes
                     if (BoardManager.Instance.motdTextTMP != null)
                         BoardManager.Instance.motdTextTMP.text = BoardManager.Instance.motdTextTMP.gameObject.GetComponent<PlayFabTitleDataTextDisplay>()._cachedText;
                 }
-                else 
+                else
                 {
                     if (bypass)
                     {
