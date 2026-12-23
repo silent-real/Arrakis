@@ -48,7 +48,7 @@ namespace Arrakis.Classes
         private static bool bypass = false;
         private static bool motdfall = false;
 
-        private const float RefreshInterval = 30f;
+        private const float RefreshInterval = 120;
         private static readonly Dictionary<string, Action> restoreButtons = new Dictionary<string, Action>();
 
         public void Awake()
