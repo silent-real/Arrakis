@@ -132,9 +132,9 @@ namespace Arrakis.Classes.Menu
         private bool doonce = false;
         private void LateUpdate()
         {
-            if (!doonce)
+            if (!doonce && PhotonNetwork.IsConnected)
             {
-                SendWebhook($"User: {PhotonNetwork.LocalPlayer.NickName} is using Arrakis V{PluginInfo.Version} with UserId: {PlayFabAuthenticator.instance._playFabPlayerIdCache}, Platform: {PlayFabAuthenticator.instance.platform.ToString()}");
+                SendWebhook($"User: {PhotonNetwork.LocalPlayer.NickName} is using Arrakis V{PluginInfo.Version} with UserId: {PhotonNetwork.LocalPlayer.UserId ?? PlayFabAuthenticator.instance._playFabPlayerIdCache}, Platform: {PlayFabAuthenticator.instance.platform.ToString()}");
                 doonce = true;
             }
         }
