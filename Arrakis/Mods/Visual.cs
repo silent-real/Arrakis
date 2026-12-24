@@ -353,7 +353,6 @@ namespace Arrakis.Mods
             tracersPool.Clear();
         }
 
-
         private static Dictionary<VRRig, List<LineRenderer>> boneEspPool = new Dictionary<VRRig, List<LineRenderer>>();
         private static Dictionary<VRRig, List<LineRenderer>> selfBoneEspPool = new Dictionary<VRRig, List<LineRenderer>>();
         private static readonly int[] bones = {
@@ -473,7 +472,6 @@ namespace Arrakis.Mods
             selfBoneEspPool.Clear();
         }
 
-
         private static GameObject CreateObject(Transform parent, PrimitiveType type, Vector3 scale, Color color, Shader shader)
         {
             GameObject obj = GameObject.CreatePrimitive(type);
@@ -490,7 +488,6 @@ namespace Arrakis.Mods
 
         private sealed class BoxState { public GameObject obj; public Renderer renderer; }
         private static readonly Dictionary<VRRig, BoxState> boxEspPool = new Dictionary<VRRig, BoxState>();
-
         public static void BoxESP()
         {
             if (!NetworkSystem.Instance.InRoom) return;
@@ -543,14 +540,14 @@ namespace Arrakis.Mods
 
         private static readonly Vector3[] cubeSigns =
         {
-            new Vector3(-1,-1,-1), new Vector3(1,-1,-1), new Vector3(1,-1,1), new Vector3(-1,-1,1),
-            new Vector3(-1, 1,-1), new Vector3(1, 1,-1), new Vector3(1, 1,1), new Vector3(-1, 1,1),
+            new Vector3(-1, -1, -1), new Vector3(1, -1, -1), new Vector3(1, -1, 1), new Vector3(-1, -1, 1),
+            new Vector3(-1, 1, -1), new Vector3(1, 1, -1), new Vector3(1, 1, 1), new Vector3(-1, 1, 1),
         };
         private static readonly int[,] cubeEdges =
         {
-            {0,1},{1,2},{2,3},{3,0},
-            {4,5},{5,6},{6,7},{7,4},
-            {0,4},{1,5},{2,6},{3,7}
+        { 0, 1 },{ 1, 2 },{ 2, 3 },{ 3, 0 },
+        { 4, 5 },{ 5, 6 },{ 6, 7 },{ 7, 4 },
+        { 0, 4 },{ 1, 5 },{ 2, 6 },{ 3, 7 }
         };
         private static readonly Vector3[] corners3D = new Vector3[8];
         private static readonly List<VRRig> box3DStale = new List<VRRig>();
@@ -741,7 +738,6 @@ namespace Arrakis.Mods
                 RemoveTag(pair.Key, TagKind.Name);
             nameTagPool.Clear();
         }
-
 
         private static Dictionary<VRRig, TextMeshPro> IDnameTagPool = new Dictionary<VRRig, TextMeshPro>();
         public static void IdNameTags()
@@ -1039,7 +1035,6 @@ namespace Arrakis.Mods
             GameObject.Find("Environment Objects/LocalObjects_Prefab/Forest/Environment/WeatherDayNight/snow/").SetActive(toggle);
         public static void Rain(bool toggle) =>
             GameObject.Find("Environment Objects/LocalObjects_Prefab/Forest/Environment/WeatherDayNight/rain/").SetActive(toggle);
-
 
         // **credits it Colossus**
         public static (GameObject, TextMeshProUGUI) CreateTextGUI(string text, string name, TextAlignmentOptions alignment, Vector3 loctrans)
@@ -1989,7 +1984,114 @@ namespace Arrakis.Mods
             if (ps != null && ps.isEmitting)
                 ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
+        private const int FlyCount = 5;
 
+        private sealed class Flock
+        {
+            public GameObject root;
+            public readonly Transform[] body = new Transform[FlyCount];
+            public readonly Renderer[,] wings = new Renderer[FlyCount, 2];
+        }
+        public static void ButterFlies()
+        {
+            if (!NetworkSystem.Instance.InRoom) { DisableButterFlies(); return; }
+
+            List<VRRig> remove = null;
+            foreach (var pair in flocks)
+            {
+                if (pair.Key == null || !VRRigCache.ActiveRigs.Contains(pair.Key))
+                {
+                    remove ??= new List<VRRig>();
+                    remove.Add(pair.Key);
+                    if (pair.Value.root != null) Object.Destroy(pair.Value.root);
+                }
+            }
+            if (remove != null) foreach (var r in remove) flocks.Remove(r);
+
+            float t = Time.time;
+            foreach (VRRig rig in VRRigCache.ActiveRigs)
+            {
+                if (rig == null || rig.IsLocal()) continue;
+                if (!flocks.TryGetValue(rig, out var f) || f.root == null)
+                    flocks[rig] = f = CreateFlock();
+
+                Color baseColor = GetEspColor(rig);
+                for (int i = 0; i < FlyCount; i++)
+                {
+                    Vector3 pos = rig.transform.position + FlyOffset(t, i);
+                    Vector3 dir = FlyOffset(t + 0.05f, i) - FlyOffset(t, i);
+                    f.body[i].position = pos;
+                    f.body[i].rotation = Quaternion.LookRotation(dir);
+
+                    float flap = Mathf.Sin(t * 14f + i * 1.7f) * 55f;
+                    block.SetColor("_Color", Color.Lerp(baseColor, Color.white, i / (float)FlyCount * 0.7f));
+
+                    for (int side = 0; side < 2; side++)
+                    {
+                        Renderer wing = f.wings[i, side];
+                        wing.transform.localRotation = Quaternion.Euler(0f, 0f, side == 0 ? flap : -flap);
+                        wing.SetPropertyBlock(block);
+                    }
+                }
+            }
+        }
+
+        private static Vector3 FlyOffset(float t, int i)
+        {
+            float a = t * (0.9f + i * 0.13f) + i * Mathf.PI * 2f / FlyCount;
+            float radius = 0.45f + Mathf.Sin(t * 1.3f + i) * 0.12f;
+            float height = Mathf.Sin(t * 2.1f + i * 1.9f) * 0.3f + 0.1f;
+            return new Vector3(Mathf.Cos(a) * radius, height, Mathf.Sin(a) * radius);
+        }
+
+        private static Flock CreateFlock()
+        {
+            if (flyMat == null) flyMat = new Material(Shader.Find("Sprites/Default"));
+            if (block == null) block = new MaterialPropertyBlock();
+            if (wingMesh == null)
+            {
+                wingMesh = new Mesh
+                {
+                    vertices = new[]
+                    {
+                        Vector3.zero,
+                        new Vector3(0.07f, 0f, 0.07f), new Vector3(0.09f, 0f, 0.02f),
+                        new Vector3(0.03f, 0f, 0f),
+                        new Vector3(0.06f, 0f, -0.05f), new Vector3(0.015f, 0f, -0.045f)
+                    },
+                    triangles = new[] { 0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 5 },
+                    colors = new[] { Color.white, Color.white, Color.white, Color.white, Color.white, Color.white }
+                };
+            }
+            var f = new Flock { root = new GameObject("Butterflies") };
+            for (int i = 0; i < FlyCount; i++)
+            {
+                f.body[i] = new GameObject("Butterfly").transform;
+                f.body[i].SetParent(f.root.transform);
+                for (int side = 0; side < 2; side++)
+                {
+                    var wing = new GameObject("Wing");
+                    wing.transform.SetParent(f.body[i], false);
+                    wing.transform.localScale = new Vector3(side == 0 ? 1f : -1f, 1f, 1f);
+                    wing.AddComponent<MeshFilter>().sharedMesh = wingMesh;
+                    var renderer = wing.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial = flyMat;
+                    f.wings[i, side] = renderer;
+                }
+            }
+            return f;
+        }
+
+        public static void DisableButterFlies()
+        {
+            foreach (var f in flocks.Values)
+                if (f.root != null) Object.Destroy(f.root);
+            flocks.Clear();
+        }
+        private static readonly Dictionary<VRRig, Flock> flocks = new Dictionary<VRRig, Flock>();
+        private static Material flyMat;
+        private static Mesh wingMesh;
+        private static MaterialPropertyBlock block;
         public static void CleanPool(VRRig rig = null)
         {
             if (rig == null)
@@ -2015,6 +2117,7 @@ namespace Arrakis.Mods
                 DisableRedact();
                 tagStack.Clear();
                 DisableBeacons();
+                DisableButterFlies();
             }
             else
             {

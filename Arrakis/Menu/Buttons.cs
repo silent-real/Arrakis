@@ -492,6 +492,7 @@ namespace Arrakis.Menu
                 new() { buttonText = "Wireframe ESP", method =() => Visual.WireframeESP(), disableMethod =() => Visual.DisableWireframeESP(), isTogglable = true, toolTip = "Wireframe ESP on others." },
                 new() { buttonText = "Self Wireframe ESP", enableMethod =() => Visual.EnableSelfWireframeMesh(), method =() => Visual.UpdateSelfWireframeColor(), disableMethod =() => Visual.DisableSelfWireframeMesh(), isTogglable = true, toolTip = "Wireframe ESP on yourself." },
                 new() { buttonText = "Redact", method =() => Visual.Redact(), disableMethod =() => Visual.DisableRedact(), isTogglable = true, toolTip = "Redacts people faces with a black pixel like in the game BodyCam." },
+                new() { buttonText = "ButterFlies", method =() => Visual.ButterFlies(), disableMethod =() => Visual.DisableButterFlies(), toolTip = "Creates client sided butterflies on other people.", isTogglable = true },
 
                 new() { buttonText = "Beacons", method =() => Visual.Beacons(), disableMethod =() => Visual.DisableBeacons(), isTogglable = true, toolTip = "Puts a beacon on everyone." },
                 new() { buttonText = "Hunt Target Beacon", method =() => Advantage.HuntTargetBeacon(), isTogglable = true, toolTip = "Puts a beacon on your hunt target." },
