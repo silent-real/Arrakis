@@ -110,6 +110,7 @@ namespace Arrakis
         public static bool smoothMenuRotation = false;
         public static bool TagAuraVisualizer = false;
         public static bool furry = false;
+        public static bool butterFlyThginy = false;
 
         public static void EnableDiscordRPC()
         {

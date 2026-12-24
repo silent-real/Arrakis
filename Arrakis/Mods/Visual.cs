@@ -2046,7 +2046,7 @@ namespace Arrakis.Mods
 
         private static Flock CreateFlock()
         {
-            if (flyMat == null) flyMat = new Material(Shader.Find("Sprites/Default"));
+            if (flyMat == null) flyMat = new Material(Shader.Find(butterFlyThginy ? "GUI/Text Shader" : "Sprites/Default"));
             if (block == null) block = new MaterialPropertyBlock();
             if (wingMesh == null)
             {
