@@ -24,6 +24,7 @@ using Arrakis.Mods;
 using Arrakis.Notifications;
 using Arrakis.Patches;
 using Arrakis.Patches.Patchers;
+using Fusion.LagCompensation;
 using GorillaTagScripts;
 using Photon.Pun;
 using UnityEngine;
@@ -149,6 +150,8 @@ namespace Arrakis.Menu
 
                 new() { buttonText = "Smooth Menu Position", enableMethod =() => smoothMenuPosition = true, disableMethod =() => smoothMenuPosition = false, enabled = false, toolTip = "Smooths the menu position.", ShowInArraylist = false, DontPanic = true },
                 new() { buttonText = "Smooth Menu Rotation", enableMethod =() => smoothMenuRotation = true, disableMethod =() => smoothMenuRotation = false, enabled = false, toolTip = "Smooths the menu rotation.", ShowInArraylist = false, DontPanic = true },
+
+                new() { buttonText = "Furry Letters", enableMethod =() => furry = true, disableMethod =() => furry = false, toolTip = "Replaces all R's with W's.", DontPanic = true },
 
                 new() { buttonText = "Log Photon Events", enableMethod =() => logphotonevents = true, disableMethod =() => logphotonevents = false, toolTip = "Logs all photon events to your console.", DontPanic = true },
 

@@ -219,6 +219,22 @@ namespace Arrakis.Menu
                 CustomConsole.Log(string.Format("{0} // Error initializing at {1}: {2}", PluginInfo.Name, exc.StackTrace, exc.Message), CustomConsole.LogType.Error);
             }
 
+            if (furry)
+            {
+                try
+                {
+                    if (canvasObject != null)
+                    {
+                        foreach (Text text in canvasObject.GetComponentsInChildren<Text>())
+                        {
+                            if (!text.text.Contains("<color"))
+                                text.text = text.text.Replace("r", "w").Replace("R", "W");
+                        }
+                    }
+                }
+                catch { }
+            }
+
             switch (currentPageType)
             {
                 case 1: // Triggers
